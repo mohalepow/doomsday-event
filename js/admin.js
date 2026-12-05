@@ -27,6 +27,10 @@
     const targetBtn = document.querySelector(`.admin-nav-btn[data-tab="${tabId}"]`);
     if (targetTab) targetTab.classList.add('active');
     if (targetBtn) targetBtn.classList.add('active');
+
+    if (window.innerWidth <= 960 && targetTab) {
+      targetTab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   function refreshAllViews() {

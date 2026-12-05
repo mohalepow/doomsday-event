@@ -197,6 +197,10 @@ textarea {
   white-space: nowrap;
 }
 
+.mobile-only-nav-item {
+  display: none;
+}
+
 .mobile-menu-btn {
   display: none;
   background: var(--stark-gold);
@@ -1202,6 +1206,7 @@ textarea {
   padding: 2rem 2rem 5rem;
   max-width: 1200px;
   width: 100%;
+  min-width: 0;
 }
 
 .admin-tab {
@@ -1270,7 +1275,10 @@ textarea {
 }
 
 .admin-table-wrap {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: var(--border-w) solid var(--ink);
   box-shadow: var(--shadow-comic-sm);
   background: var(--paper);
@@ -1364,6 +1372,30 @@ textarea {
 }
 
 @media (max-width: 768px) {
+  .nav-actions {
+    display: none;
+  }
+
+  .mobile-only-nav-item {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .brand-badge {
+    font-size: 1.15rem;
+    padding: 0.18rem 0.5rem;
+  }
+
   .highlights-strip {
     grid-template-columns: 1fr;
   }
@@ -1378,10 +1410,10 @@ textarea {
   }
 
   .hero-overlay {
-    padding: 1.6rem 1.2rem;
+    padding: 1.4rem 1rem;
   }
 
   .admin-main {
-    padding: 1.25rem 1.25rem 5rem;
+    padding: 1.1rem 1rem 5rem;
   }
 }
