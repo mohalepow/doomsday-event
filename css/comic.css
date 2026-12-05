@@ -1,0 +1,1387 @@
+/* ==========================================================================
+   DOOMSDAY: AVENGERS VS DOCTOR DOOM — COMIC BOOK DESIGN SYSTEM
+   Organized by: فريق مبادرون × فريق ترياق
+   ========================================================================== */
+
+:root {
+  --ink: #0a0a0d;
+  --ink-soft: #161922;
+  --panel-dark: #131720;
+  --panel-darker: #0c0f15;
+  --paper: #fbfaf3;
+  --paper-alt: #f2efe2;
+
+  --avengers-red: #e62429;
+  --avengers-red-dark: #b31217;
+  --stark-gold: #ffd400;
+  --hero-blue: #1a66ff;
+
+  --doom-green: #00d957;
+  --doom-green-dark: #0a6e31;
+  --doom-metal: #c8d3dc;
+
+  --border-w: 4px;
+  --border-w-sm: 3px;
+  --shadow-comic: 6px 6px 0 var(--ink);
+  --shadow-comic-lg: 10px 10px 0 var(--ink);
+  --shadow-comic-sm: 4px 4px 0 var(--ink);
+  --shadow-green: 6px 6px 0 var(--doom-green);
+  --shadow-red: 6px 6px 0 var(--avengers-red);
+  --shadow-gold: 6px 6px 0 var(--stark-gold);
+
+  --font-ar: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+  --font-comic-en: 'Bangers', 'Anton', Impact, 'Arial Black', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ar);
+  background-color: var(--panel-darker);
+  color: var(--paper);
+  line-height: 1.65;
+  overflow-x: hidden;
+  /* Subtle comic halftone background */
+  background-image:
+    radial-gradient(rgba(0, 217, 87, 0.08) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(230, 36, 41, 0.07) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Utilities */
+.container {
+  width: min(1200px, 92%);
+  margin-inline: auto;
+}
+
+.comic-en {
+  font-family: var(--font-comic-en);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.halftone-overlay {
+  background-image: radial-gradient(rgba(10, 10, 13, 0.25) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+/* ==========================================================================
+   ANNOUNCEMENT TICKER BAR
+   ========================================================================== */
+.announcement-bar {
+  background: var(--stark-gold);
+  color: var(--ink);
+  border-bottom: var(--border-w) solid var(--ink);
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 0.55rem 1rem;
+  text-align: center;
+  position: relative;
+  z-index: 60;
+}
+
+.announcement-bar.hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(12, 15, 21, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: var(--border-w) solid var(--ink);
+  box-shadow: 0 4px 0 var(--doom-green);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.brand-badge {
+  background: var(--avengers-red);
+  color: #fff;
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: 3px 3px 0 var(--doom-green);
+  padding: 0.2rem 0.65rem;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  transform: skewX(-8deg);
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  color: var(--doom-metal);
+  font-weight: 700;
+  display: block;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.45rem 0.75rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-links a:hover {
+  background: var(--stark-gold);
+  color: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn-comic {
+  white-space: nowrap;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: var(--stark-gold);
+  color: var(--ink);
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 0.4rem 0.75rem;
+  font-weight: 900;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   COMIC BUTTONS
+   ========================================================================== */
+.btn-comic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.45rem;
+  font-weight: 900;
+  font-size: 1rem;
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+  text-align: center;
+}
+
+.btn-comic:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn-comic:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-red {
+  background: var(--avengers-red);
+  color: #fff;
+}
+
+.btn-red:hover {
+  background: #ff2e34;
+}
+
+.btn-green {
+  background: var(--doom-green);
+  color: var(--ink);
+}
+
+.btn-green:hover {
+  background: #1bf06d;
+}
+
+.btn-gold {
+  background: var(--stark-gold);
+  color: var(--ink);
+}
+
+.btn-gold:hover {
+  background: #ffe138;
+}
+
+.btn-paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn-dark {
+  background: var(--panel-dark);
+  color: var(--paper);
+  border-color: var(--doom-metal);
+}
+
+.btn-sm {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   HERO COMIC COVER SECTION
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  padding: 3rem 0 4rem;
+  overflow: hidden;
+  border-bottom: 6px solid var(--ink);
+  background:
+    linear-gradient(125deg, rgba(230, 36, 41, 0.22) 0%, rgba(12, 15, 21, 0.92) 48%, rgba(0, 217, 87, 0.22) 100%);
+}
+
+.hero-cover-frame {
+  position: relative;
+  border: 6px solid var(--ink);
+  box-shadow: var(--shadow-comic-lg);
+  background: var(--panel-dark);
+  overflow: hidden;
+}
+
+.hero-bg-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+  filter: contrast(1.12) saturate(1.15);
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 13, 0.88) 0%,
+    rgba(10, 10, 13, 0.68) 50%,
+    rgba(10, 10, 13, 0.88) 100%
+  );
+  padding: 2.5rem 2.2rem;
+}
+
+.hero-top-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.issue-box {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--avengers-red);
+  padding: 0.35rem 0.9rem;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.organizers-ribbon {
+  background: var(--ink);
+  color: var(--stark-gold);
+  border: var(--border-w-sm) solid var(--stark-gold);
+  padding: 0.35rem 1rem;
+  font-weight: 800;
+  font-size: 0.95rem;
+  transform: skewX(-6deg);
+}
+
+.organizers-ribbon span {
+  display: inline-block;
+  transform: skewX(6deg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-english-title {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.7rem);
+  line-height: 0.98;
+  color: #fff;
+  text-shadow:
+    4px 4px 0 var(--ink),
+    -2px -2px 0 var(--ink),
+    0 0 24px rgba(0, 217, 87, 0.35);
+}
+
+.hero-english-title .vs-spark {
+  display: inline-block;
+  background: var(--stark-gold);
+  color: var(--ink);
+  border: var(--border-w-sm) solid var(--ink);
+  padding: 0.05rem 0.6rem;
+  margin-inline: 0.35rem;
+  transform: rotate(-6deg);
+  text-shadow: none;
+  box-shadow: 4px 4px 0 var(--avengers-red);
+}
+
+.hero-english-title .avengers-word {
+  color: #ff474c;
+}
+
+.hero-english-title .doom-word {
+  color: var(--doom-green);
+}
+
+.hero-arabic-title {
+  margin: 0.75rem 0 0.9rem;
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+  font-weight: 900;
+  color: var(--stark-gold);
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+.hero-subtitle {
+  margin: 0 0 1.5rem;
+  font-size: 1.08rem;
+  color: #f3f5f8;
+  max-width: 60ch;
+  background: rgba(10, 10, 13, 0.72);
+  border-right: 5px solid var(--doom-green);
+  padding: 0.85rem 1.1rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.meta-chip {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 0.45rem 0.9rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Countdown & Battle Meter Card */
+.hero-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.countdown-box {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-green);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.countdown-label {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--stark-gold);
+  padding: 0.2rem 0.8rem;
+  font-weight: 900;
+  font-size: 0.85rem;
+  margin-bottom: 0.9rem;
+  transform: rotate(-1.5deg);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.cd-unit {
+  background: var(--panel-dark);
+  color: #fff;
+  border: 3px solid var(--ink);
+  padding: 0.55rem 0.25rem;
+}
+
+.cd-num {
+  display: block;
+  font-family: var(--font-comic-en);
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--doom-green);
+}
+
+.cd-lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--doom-metal);
+}
+
+/* Faction Battle Meter */
+.battle-meter-card {
+  background: var(--panel-dark);
+  color: var(--paper);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-red);
+  padding: 1.15rem;
+}
+
+.battle-meter-title {
+  margin: 0 0 0.7rem;
+  font-weight: 900;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.battle-bar-track {
+  height: 24px;
+  border: 3px solid var(--ink);
+  background: var(--doom-green);
+  display: flex;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+.battle-bar-avengers {
+  background: var(--avengers-red);
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.battle-bar-counts {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.text-avengers {
+  color: #ff5b60;
+}
+
+.text-doom {
+  color: var(--doom-green);
+}
+
+/* ==========================================================================
+   SECTIONS & COMIC HEADERS
+   ========================================================================== */
+.comic-section {
+  padding: 4.2rem 0;
+  position: relative;
+}
+
+.comic-section.paper-bg {
+  background-color: var(--paper);
+  color: var(--ink);
+  border-top: 5px solid var(--ink);
+  border-bottom: 5px solid var(--ink);
+  background-image: radial-gradient(rgba(10, 10, 13, 0.08) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2.8rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  background: var(--stark-gold);
+  color: var(--ink);
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 0.25rem 1rem;
+  font-weight: 900;
+  font-size: 0.9rem;
+  margin-bottom: 0.85rem;
+  transform: rotate(-1.5deg);
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.8vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.comic-section:not(.paper-bg) .section-title {
+  color: #fff;
+  text-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ==========================================================================
+   COMIC PANELS & CARDS
+   ========================================================================== */
+.comic-panel {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-comic);
+  padding: 1.6rem;
+  position: relative;
+}
+
+.comic-panel-dark {
+  background: var(--panel-dark);
+  color: var(--paper);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-comic);
+  padding: 1.6rem;
+  position: relative;
+}
+
+.panel-avengers {
+  border-top: 8px solid var(--avengers-red);
+  box-shadow: var(--shadow-red);
+}
+
+.panel-doom {
+  border-top: 8px solid var(--doom-green);
+  box-shadow: var(--shadow-green);
+}
+
+.panel-gold {
+  border-top: 8px solid var(--stark-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Story / About Section */
+.story-lead {
+  max-width: 820px;
+  margin: 0 auto 2.2rem;
+  font-size: 1.12rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.factions-clash-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 2.2rem;
+}
+
+.vs-medallion {
+  align-self: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--stark-gold);
+  color: var(--ink);
+  border: 5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-comic-en);
+  font-size: 2.2rem;
+  transform: rotate(-8deg);
+}
+
+.highlights-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.highlight-card {
+  background: var(--ink);
+  color: var(--paper);
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: 5px 5px 0 var(--stark-gold);
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.highlight-num {
+  font-family: var(--font-comic-en);
+  font-size: 2.4rem;
+  color: var(--stark-gold);
+  line-height: 1.1;
+}
+
+.highlight-label {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   ORGANIZERS (فريق مبادرون × فريق ترياق)
+   ========================================================================== */
+.organizers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.8rem;
+}
+
+.org-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.org-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.org-icon-box {
+  width: 68px;
+  height: 68px;
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+  background: var(--stark-gold);
+}
+
+.org-card.theme-avengers .org-icon-box {
+  background: var(--avengers-red);
+  color: #fff;
+}
+
+.org-card.theme-doom .org-icon-box {
+  background: var(--doom-green);
+  color: var(--ink);
+}
+
+.org-name {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+
+.org-en {
+  font-size: 0.9rem;
+  color: #555;
+  display: block;
+}
+
+.org-role-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--ink);
+  color: var(--stark-gold);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   SCHEDULE TIMELINE
+   ========================================================================== */
+.filter-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.filter-pill {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 0.45rem 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.filter-pill.active,
+.filter-pill:hover {
+  background: var(--stark-gold);
+  transform: translate(-2px, -2px);
+}
+
+.schedule-list {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.schedule-item {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.schedule-time-badge {
+  background: var(--ink);
+  color: var(--stark-gold);
+  border: var(--border-w-sm) solid var(--ink);
+  padding: 0.65rem 0.75rem;
+  text-align: center;
+  font-weight: 900;
+  font-size: 1.05rem;
+  box-shadow: 4px 4px 0 var(--doom-green);
+}
+
+.schedule-item.faction-avengers .schedule-time-badge {
+  box-shadow: 4px 4px 0 var(--avengers-red);
+}
+
+.faction-tag {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 900;
+  border: 2px solid var(--ink);
+  margin-bottom: 0.45rem;
+}
+
+.tag-avengers {
+  background: var(--avengers-red);
+  color: #fff;
+}
+
+.tag-doom {
+  background: var(--doom-green);
+  color: var(--ink);
+}
+
+.tag-both {
+  background: var(--stark-gold);
+  color: var(--ink);
+}
+
+.schedule-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #444;
+  margin-top: 0.4rem;
+}
+
+/* ==========================================================================
+   ACTIVITIES & CHALLENGES GRID
+   ========================================================================== */
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.15s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-4px);
+}
+
+.activity-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.activity-icon {
+  width: 54px;
+  height: 54px;
+  background: var(--stark-gold);
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+}
+
+.activity-highlight {
+  margin-top: auto;
+  background: var(--paper-alt);
+  border: 2px dashed var(--ink);
+  padding: 0.45rem 0.75rem;
+  font-weight: 800;
+  font-size: 0.86rem;
+}
+
+/* ==========================================================================
+   EVENT INFO & LOCATION
+   ========================================================================== */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.info-box {
+  text-align: center;
+}
+
+.info-icon {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.info-box h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.info-box p {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   FAQ ACCORDION
+   ========================================================================== */
+.faq-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.faq-item {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+}
+
+.faq-question {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 1.1rem 1.3rem;
+  text-align: right;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.faq-toggle {
+  width: 30px;
+  height: 30px;
+  background: var(--stark-gold);
+  border: 2px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 1.3rem 1.2rem;
+  border-top: 2px dashed rgba(10, 10, 13, 0.25);
+  padding-top: 0.85rem;
+  font-weight: 600;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+/* ==========================================================================
+   REGISTRATION FORM SECTION
+   ========================================================================== */
+.register-wrapper {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.comic-input,
+.comic-select,
+.comic-textarea {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  border: var(--border-w-sm) solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.comic-input:focus,
+.comic-select:focus,
+.comic-textarea:focus {
+  outline: none;
+  background: #fffdf0;
+  box-shadow: 4px 4px 0 var(--doom-green);
+}
+
+.faction-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.faction-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.faction-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.faction-option-card {
+  border: var(--border-w) solid var(--ink);
+  padding: 1rem;
+  text-align: center;
+  background: var(--paper-alt);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.faction-option input:checked + .faction-option-card.opt-avengers {
+  background: var(--avengers-red);
+  color: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.faction-option input:checked + .faction-option-card.opt-doom {
+  background: var(--doom-green);
+  color: var(--ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.reg-success-card {
+  display: none;
+  margin-top: 1.5rem;
+  background: var(--doom-green);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-comic);
+  padding: 1.4rem;
+  text-align: center;
+}
+
+.reg-success-card.show {
+  display: block;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 6px solid var(--doom-green);
+  padding: 2.8rem 0 2rem;
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION
+   ========================================================================== */
+.comic-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 999;
+  background: var(--stark-gold);
+  color: var(--ink);
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: var(--shadow-comic);
+  padding: 0.85rem 1.35rem;
+  font-weight: 900;
+  transform: translateY(120px);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.comic-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   ADMIN PANEL STYLES
+   ========================================================================== */
+.admin-body {
+  min-height: 100vh;
+}
+
+.admin-login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.admin-login-box {
+  width: min(460px, 100%);
+}
+
+.admin-shell {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  background: var(--ink);
+  border-left: 5px solid var(--doom-green);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.admin-nav-btn {
+  width: 100%;
+  text-align: right;
+  background: var(--panel-dark);
+  color: var(--paper);
+  border: 3px solid #2b3242;
+  padding: 0.72rem 1rem;
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all 0.14s ease;
+}
+
+.admin-nav-btn:hover {
+  border-color: var(--stark-gold);
+  color: var(--stark-gold);
+}
+
+.admin-nav-btn.active {
+  background: var(--stark-gold);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--doom-green);
+}
+
+.admin-main {
+  padding: 2rem 2rem 5rem;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.admin-tab {
+  display: none;
+}
+
+.admin-tab.active {
+  display: block;
+}
+
+.admin-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 4px solid var(--doom-green);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+  padding: 1.2rem;
+}
+
+.stat-card-num {
+  font-family: var(--font-comic-en);
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.admin-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.admin-item-row {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-w-sm) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-item-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.78rem 0.9rem;
+  border-bottom: 2px solid rgba(10, 10, 13, 0.2);
+  text-align: right;
+  font-weight: 700;
+}
+
+.admin-table th {
+  background: var(--ink);
+  color: var(--stark-gold);
+  font-weight: 900;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: var(--ink);
+    border-bottom: 4px solid var(--doom-green);
+    flex-direction: column;
+    padding: 1rem;
+    z-index: 60;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .factions-clash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vs-medallion {
+    margin-inline: auto;
+  }
+
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    border-left: none;
+    border-bottom: 5px solid var(--doom-green);
+    padding: 1rem;
+  }
+
+  .admin-sidebar nav {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 0.45rem !important;
+  }
+
+  .admin-nav-btn {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .highlights-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-item {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid,
+  .faction-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-overlay {
+    padding: 1.6rem 1.2rem;
+  }
+
+  .admin-main {
+    padding: 1.25rem 1.25rem 5rem;
+  }
+}

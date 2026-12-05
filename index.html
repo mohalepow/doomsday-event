@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOOMSDAY — AVENGERS VS DOCTOR DOOM | فريق مبادرون × فريق ترياق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/comic.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div id="announcementBar" class="announcement-bar"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-logo">
+        <span class="brand-badge comic-en">DOOMSDAY</span>
+        <div>
+          <strong style="display:block; line-height:1.1; font-size:1rem;">AVENGERS VS DOOM</strong>
+          <span class="brand-sub">فريق مبادرون × فريق ترياق</span>
+        </div>
+      </a>
+
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="فتح القائمة">☰</button>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul id="navLinks" class="nav-links">
+          <li><a href="#story">قصة الفعالية</a></li>
+          <li><a href="#organizers">الفرق المنظمة</a></li>
+          <li><a href="#schedule">الجدول</a></li>
+          <li><a href="#activities">التحديات</a></li>
+          <li><a href="#details">التفاصيل</a></li>
+          <li><a href="#faq">الأسئلة</a></li>
+          <li><a href="#register" style="background: var(--avengers-red); color:#fff; border-color: var(--ink);">سجّل الآن!</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="admin.html" class="btn-comic btn-gold btn-sm">⚙️ لوحة الإدارة</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Comic Cover -->
+  <main id="top">
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-cover-frame">
+          <img id="heroBgArt" class="hero-bg-art" src="assets/hero-clash.jpg" alt="Avengers vs Doctor Doom Comic Splash" />
+          <div class="hero-overlay">
+            <div class="hero-top-strip">
+              <span id="issueNumber" class="issue-box comic-en">ISSUE #01 • 2026</span>
+              <div class="organizers-ribbon">
+                <span id="heroSuperTitle">فريق مبادرون × فريق ترياق يقدّمان</span>
+              </div>
+            </div>
+
+            <div class="hero-grid">
+              <div>
+                <h1 id="heroMainTitle" class="hero-english-title comic-en">
+                  <span class="avengers-word">AVENGERS</span>
+                  <span class="vs-spark">VS</span>
+                  <span class="doom-word">DOCTOR DOOM</span>
+                </h1>
+                <h2 id="heroArabicTitle" class="hero-arabic-title">فعالية دوومزداي الكبرى</h2>
+                <p id="heroSubtitle" class="hero-subtitle"></p>
+
+                <div class="hero-cta-row">
+                  <a href="#register" class="btn-comic btn-red">🔥 سجّل واختر فريقك الآن</a>
+                  <a href="#schedule" class="btn-comic btn-green">📅 استعرض جدول الفعالية</a>
+                </div>
+
+                <div class="hero-meta-chips">
+                  <span class="meta-chip">📅 <span id="heroDateChip"></span></span>
+                  <span class="meta-chip">⏰ <span id="heroTimeChip"></span></span>
+                  <span class="meta-chip">📍 <span id="heroVenueChip"></span></span>
+                </div>
+              </div>
+
+              <!-- Side Panel: Live Countdown + Faction Battle Meter -->
+              <aside class="hero-side-panel">
+                <div class="countdown-box">
+                  <div class="countdown-label">⏳ العد التنازلي للمواجهة</div>
+                  <div class="countdown-grid" aria-live="polite">
+                    <div class="cd-unit">
+                      <span id="cdDays" class="cd-num">00</span>
+                      <span class="cd-lbl">يوم</span>
+                    </div>
+                    <div class="cd-unit">
+                      <span id="cdHours" class="cd-num">00</span>
+                      <span class="cd-lbl">ساعة</span>
+                    </div>
+                    <div class="cd-unit">
+                      <span id="cdMins" class="cd-num">00</span>
+                      <span class="cd-lbl">دقيقة</span>
+                    </div>
+                    <div class="cd-unit">
+                      <span id="cdSecs" class="cd-num">00</span>
+                      <span class="cd-lbl">ثانية</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="battle-meter-card">
+                  <div class="battle-meter-title">
+                    <span>⚡ مؤشر المعركة المباشر</span>
+                    <span id="totalRegisteredBadge" class="comic-en" style="color: var(--stark-gold);">0 HEROES</span>
+                  </div>
+                  <div class="battle-bar-track" role="progressbar" aria-label="نسبة التسجيل بين الفريقين">
+                    <div id="battleBarAvengers" class="battle-bar-avengers" style="width: 50%;"></div>
+                  </div>
+                  <div class="battle-bar-counts">
+                    <span class="text-avengers">🛡️ AVENGERS: <strong id="countAvengers">0</strong></span>
+                    <span class="text-doom">⚡ DOOM: <strong id="countDoom">0</strong></span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story / About Section -->
+    <section id="story" class="comic-section paper-bg">
+      <div class="container">
+        <div class="section-header">
+          <span id="storyBadge" class="section-kicker">قصة المواجهة • THE SAGA</span>
+          <h2 id="storyTitle" class="section-title"></h2>
+        </div>
+
+        <p id="storyDescription" class="story-lead"></p>
+
+        <div class="factions-clash-grid">
+          <article class="comic-panel panel-avengers">
+            <span class="faction-tag tag-avengers comic-en">TEAM AVENGERS</span>
+            <h3 id="avengersTitle" style="margin: 0.4rem 0 0.6rem; font-size: 1.4rem; font-weight: 900;"></h3>
+            <p id="avengersDesc" style="margin: 0; font-weight: 600;"></p>
+          </article>
+
+          <div class="vs-medallion" aria-hidden="true">VS</div>
+
+          <article class="comic-panel panel-doom">
+            <span class="faction-tag tag-doom comic-en">TEAM DOCTOR DOOM</span>
+            <h3 id="doomTitle" style="margin: 0.4rem 0 0.6rem; font-size: 1.4rem; font-weight: 900;"></h3>
+            <p id="doomDesc" style="margin: 0; font-weight: 600;"></p>
+          </article>
+        </div>
+
+        <div id="highlightsStrip" class="highlights-strip"></div>
+      </div>
+    </section>
+
+    <!-- Organizers Section (فريق مبادرون × فريق ترياق) -->
+    <section id="organizers" class="comic-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">تحالف التنظيم • THE ALLIANCE</span>
+          <h2 class="section-title">الفرق المنظمة للفعالية</h2>
+        </div>
+
+        <div id="organizersGrid" class="organizers-grid"></div>
+      </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="comic-section paper-bg">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">خطة المعركة • EVENT TIMELINE</span>
+          <h2 class="section-title">جدول فقرات الفعالية</h2>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="تصفية الجدول حسب الفصيل">
+          <button class="filter-pill active" data-schedule-filter="all">الكل</button>
+          <button class="filter-pill" data-schedule-filter="avengers">🛡️ Avengers</button>
+          <button class="filter-pill" data-schedule-filter="doom">⚡ Doctor Doom</button>
+          <button class="filter-pill" data-schedule-filter="both">⭐ فقرات مشتركة</button>
+        </div>
+
+        <div id="scheduleList" class="schedule-list"></div>
+      </div>
+    </section>
+
+    <!-- Activities & Challenges Section -->
+    <section id="activities" class="comic-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">التحديات والأركان • MISSIONS</span>
+          <h2 class="section-title">الفقرات والتحديات التفاعلية</h2>
+        </div>
+
+        <div id="activitiesGrid" class="activities-grid"></div>
+      </div>
+    </section>
+
+    <!-- Event Details & Venue Info -->
+    <section id="details" class="comic-section paper-bg">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">إحداثيات الحدث • EVENT INTEL</span>
+          <h2 class="section-title">تفاصيل الزمان والمكان</h2>
+        </div>
+
+        <div class="info-grid">
+          <div class="comic-panel panel-gold info-box">
+            <div class="info-icon">📅</div>
+            <h3>التاريخ والوقت</h3>
+            <p id="infoDate"></p>
+            <p id="infoTime" style="color:#444; font-size:0.92rem; margin-top:0.25rem;"></p>
+          </div>
+
+          <div class="comic-panel panel-doom info-box">
+            <div class="info-icon">📍</div>
+            <h3>موقع الفعالية</h3>
+            <p id="infoVenue"></p>
+            <p id="infoAddress" style="color:#444; font-size:0.92rem; margin-top:0.25rem;"></p>
+            <a id="infoMapBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-comic btn-green btn-sm" style="margin-top:0.75rem;">🗺️ فتح الخريطة</a>
+          </div>
+
+          <div class="comic-panel panel-avengers info-box">
+            <div class="info-icon">🎟️</div>
+            <h3>التذاكر والدخول</h3>
+            <p id="infoTicket"></p>
+            <p id="infoAudience" style="color:#444; font-size:0.92rem; margin-top:0.25rem;"></p>
+          </div>
+
+          <div class="comic-panel info-box">
+            <div class="info-icon">📞</div>
+            <h3>للتواصل والاستفسار</h3>
+            <p id="infoPhone" dir="ltr"></p>
+            <p id="infoEmail" style="color:#444; font-size:0.9rem; margin-top:0.25rem;" dir="ltr"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="comic-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">الأسئلة الشائعة • Q&amp;A</span>
+          <h2 class="section-title">كل ما تحتاج معرفته قبل المعركة</h2>
+        </div>
+
+        <div id="faqList" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="comic-section paper-bg">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">انضم للمواجهة • ENLIST NOW</span>
+          <h2 class="section-title">سجّل حضورك واختر فريقك!</h2>
+        </div>
+
+        <div class="register-wrapper">
+          <form id="registrationForm" class="comic-panel panel-gold">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="regName">الاسم الكامل *</label>
+                <input id="regName" class="comic-input" type="text" required placeholder="مثال: عبدالله محمد" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regPhone">رقم الجوال *</label>
+                <input id="regPhone" class="comic-input" type="tel" required placeholder="05XXXXXXXX" dir="ltr" />
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="regEmail">البريد الإلكتروني *</label>
+                <input id="regEmail" class="comic-input" type="email" required placeholder="hero@example.com" dir="ltr" />
+              </div>
+
+              <div class="form-group full">
+                <span class="form-label">اختر فصيلك في المعركة *</span>
+                <div class="faction-selector">
+                  <label class="faction-option">
+                    <input type="radio" name="faction" value="avengers" checked />
+                    <div class="faction-option-card opt-avengers">
+                      <div class="comic-en" style="font-size: 1.5rem;">🛡️ TEAM AVENGERS</div>
+                      <div style="font-weight:800; font-size:0.9rem;">فريق الأبطال</div>
+                    </div>
+                  </label>
+
+                  <label class="faction-option">
+                    <input type="radio" name="faction" value="doom" />
+                    <div class="faction-option-card opt-doom">
+                      <div class="comic-en" style="font-size: 1.5rem;">⚡ TEAM DOCTOR DOOM</div>
+                      <div style="font-weight:800; font-size:0.9rem;">فريق دكتور دووم</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="regNotes">ملاحظة أو رسالة للفريق (اختياري)</label>
+                <textarea id="regNotes" class="comic-textarea" rows="2" placeholder="اكتب شعارك أو استفسارك هنا..."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.35rem; text-align: center;">
+              <button type="submit" class="btn-comic btn-red" style="width: 100%; font-size: 1.12rem;">
+                💥 تأكيد التسجيل والانضمام للمعركة!
+              </button>
+            </div>
+          </form>
+
+          <div id="regSuccessCard" class="reg-success-card" role="status" aria-live="polite">
+            <h3 style="margin:0 0 0.4rem; font-size:1.5rem; font-weight:900;">🎉 تم تسجيلك بنجاح يا بطل!</h3>
+            <p id="regSuccessMsg" style="margin:0; font-weight:800;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="comic-en" style="font-size: 1.7rem; color: var(--stark-gold);">DOOMSDAY: AVENGERS VS DOCTOR DOOM</div>
+        <p id="footerNote" style="margin: 0.35rem 0 0; color: var(--doom-metal); font-weight: 700;"></p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#top" class="btn-comic btn-paper btn-sm">⬆️ للأعلى</a>
+        <a href="admin.html" class="btn-comic btn-green btn-sm">⚙️ لوحة تحكم الإدارة</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="comicToast" class="comic-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
