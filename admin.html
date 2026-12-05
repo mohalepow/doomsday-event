@@ -22,18 +22,15 @@
 
       <form id="adminLoginForm">
         <div class="form-group" style="margin-bottom:0.85rem;">
-          <label class="form-label" for="adminUserInput">اسم المستخدم (الأدمن)</label>
-          <input id="adminUserInput" class="comic-input" type="text" required value="admin" placeholder="admin" dir="ltr" />
+          <label class="form-label" for="adminUserInput">اسم المستخدم</label>
+          <input id="adminUserInput" class="comic-input" type="text" required placeholder="أدخل اسم المستخدم..." dir="ltr" />
         </div>
-        <div class="form-group">
+        <div class="form-group" style="margin-bottom:1.1rem;">
           <label class="form-label" for="adminPassInput">كلمة المرور</label>
           <input id="adminPassInput" class="comic-input" type="password" required placeholder="أدخل كلمة المرور..." dir="ltr" />
         </div>
-        <p id="loginErrorMsg" style="color: var(--avengers-red); font-weight:800; margin:0.5rem 0 0; display:none;">
+        <p id="loginErrorMsg" style="color: var(--avengers-red); font-weight:800; margin:0 0 0.85rem; display:none;">
           ❌ اسم المستخدم أو كلمة المرور غير صحيحة!
-        </p>
-        <p style="font-size:0.84rem; color:#555; margin:0.65rem 0 1.1rem; font-weight:700;">
-          💡 الدخول الافتراضي: المستخدم <code dir="ltr" style="background:#eee; padding:2px 6px; border:1px solid #000;">admin</code> — كلمة المرور <code dir="ltr" style="background:#eee; padding:2px 6px; border:1px solid #000;">doomsday2026</code>
         </p>
         <button type="submit" class="btn-comic btn-green" style="width:100%;">🔓 دخول لوحة التحكم</button>
       </form>
