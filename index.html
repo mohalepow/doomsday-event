@@ -3,391 +3,359 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOOMSDAY — AVENGERS VS DOCTOR DOOM | فريق مبادرون × فريق ترياق</title>
+  <title>PHARMagazine | مجلة نادي الصيدلة الطلابي — جامعة أم القرى</title>
+  <meta name="description" content="مجلة نادي الصيدلة الطلابي بكلية الصيدلة في جامعة أم القرى. أخبار المجال الصحي والمقالات الصيدلانية وإصدارات المجلة." />
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/comic.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css?v=3" />
 </head>
 <body>
-  <!-- Scroll Progress Bar & Ambient Multiverse Embers -->
-  <div id="scrollProgress" class="scroll-progress"></div>
-  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <!-- Top Editorial Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-right">
+        <span id="heroUniversity">جامعة أم القرى • كلية الصيدلة • مكة المكرمة</span>
+        <span class="utility-sep utility-hide-mobile">|</span>
+        <span id="announcementText" class="utility-announcement hidden"></span>
+      </div>
+      <div class="utility-hide-mobile en-sans" style="font-size:0.78rem;">
+        <a id="topXLink" href="https://x.com/pharmagazine1" target="_blank" rel="noopener noreferrer">@pharmagazine1</a>
+      </div>
+    </div>
+  </div>
 
-  <!-- Announcement Bar -->
-  <div id="announcementBar" class="announcement-bar"></div>
-
-  <!-- Navigation Header -->
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand-logo">
-        <span class="brand-badge comic-en">DOOMSDAY</span>
-        <div>
-          <strong style="display:block; line-height:1.1; font-size:0.98rem; letter-spacing:0.04em;">AVENGERS VS DOOM</strong>
-          <span class="brand-sub">فريق مبادرون × فريق ترياق</span>
+  <!-- Editorial Masthead Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.jpg" alt="شعار PHARMagazine" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">PHARMagazine</span>
+          <span class="brand-sub" id="navSubtitle">مجلة نادي الصيدلة الطلابي — جامعة أم القرى</span>
         </div>
       </a>
 
-      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="فتح القائمة">
-        <svg class="ui-icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-
       <nav aria-label="التنقل الرئيسي">
-        <ul id="navLinks" class="nav-links">
-          <li><a href="#passport">جواز البوثات</a></li>
-          <li><a href="#leaderboard">المتصدرين</a></li>
-          <li><a href="#organizers">المنظمون</a></li>
-          <li><a href="#details">التفاصيل</a></li>
-          <li><a href="#faq">الأسئلة</a></li>
-          <li class="mobile-only-nav-item"><a href="admin.html" style="background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.16);">لوحة الإدارة</a></li>
+        <ul class="nav-links">
+          <li><a href="#home" class="active">الرئيسية</a></li>
+          <li><a href="#issues">أرشيف الإصدارات</a></li>
+          <li><a href="#tweets">آخر التغريدات</a></li>
+          <li><a href="#about">عن المجلة</a></li>
+          <li><a href="#contact">شاركنا وتواصل</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" id="playerNavBadge" class="player-nav-pill" style="display:none;" title="ملفك الشخصي ونقاطك"></button>
-        <a href="admin.html" class="btn-comic btn-gold btn-sm">
-          <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          لوحة الإدارة
+        <button id="themeToggle" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر الفاتح والداكن">
+          <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="./admin.html" class="btn btn-outline nav-admin-link" style="padding:0.48rem 0.95rem;font-size:0.84rem;">
+          لوحة التحرير
         </a>
+
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="فتح القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero: WHOSE SIDE ARE YOU ON? -->
-  <main id="top">
-    <section class="hero-section">
-      <div class="container">
-        <div class="hero-choice-shell">
-          <div class="hero-top-strip">
-            <span id="issueNumber" class="issue-box comic-en">ISSUE #01 • 2026</span>
-            <div class="organizers-ribbon">
-              <span id="heroSuperTitle">فريق مبادرون × فريق ترياق يقدّمان</span>
-            </div>
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="mobile-drawer-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="brand">
+          <img src="./assets/logo.jpg" alt="PHARMagazine" class="brand-logo" style="width:36px;height:36px;" />
+          <span class="brand-name" style="font-size:1rem;">PHARMagazine</span>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn" aria-label="إغلاق القائمة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="drawer-link">الرئيسية</a></li>
+        <li><a href="#issues" class="drawer-link">أرشيف الإصدارات</a></li>
+        <li><a href="#tweets" class="drawer-link">آخر التغريدات</a></li>
+        <li><a href="#about" class="drawer-link">عن المجلة</a></li>
+        <li><a href="#contact" class="drawer-link">شاركنا وتواصل</a></li>
+        <li><a href="./admin.html" class="drawer-link">لوحة التحرير</a></li>
+      </ul>
+      <div style="margin-top:auto;padding-top:1rem;border-top:1px solid var(--rule);text-align:center;">
+        <span class="en-sans" style="font-size:0.74rem;font-weight:700;letter-spacing:0.1em;color:var(--muted);">
+          MADE BY @dr0ghost
+        </span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Editorial Hero Spread -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">مجلة طلابية دورية • منذ عام 2015</div>
+        <h1 class="hero-title">
+          المنصة الرقمية لمجلة نادي الصيدلة الطلابي بجامعة أم القرى
+        </h1>
+        <p class="hero-desc" id="heroBio">
+          مجلة نادي الصيدلة الطلابي بجامعة أم القرى. هُنا نطرح آخر أخبار المجال الصحي مع مواضيع شيقة ومتنوعة لأجلكم.
+        </p>
+
+        <div class="hero-cta">
+          <a id="featuredReadBtn" href="#issues" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>افتح أحدث عدد للقراءة</span>
+          </a>
+          <a href="#issues" class="btn btn-text">تصفح الأرشيف الكامل</a>
+        </div>
+
+        <div class="hero-meta-row">
+          <div class="meta-stat">
+            <strong id="statIssues">1</strong>
+            <span>إصدار منشور</span>
           </div>
-
-          <div class="hero-center-head">
-            <h1 class="hero-english-title" dir="ltr">WHOSE SIDE ARE YOU ON?</h1>
-            <p class="hero-kicker-sub" dir="ltr">THE MULTIVERSE IS COLLAPSING</p>
-            <h2 id="heroArabicTitle" class="hero-arabic-title">فعالية دوومزداي الكبرى</h2>
-            <p id="heroSubtitle" class="hero-subtitle"></p>
-            <span id="heroMainTitle" style="display:none;"></span>
+          <div class="meta-stat">
+            <strong id="statViews">1.2K</strong>
+            <span>قراءة</span>
           </div>
-
-          <!-- Dual Split Poster Cards: DOOM vs AVENGERS -->
-          <div class="side-cards-grid">
-            <article class="side-poster-card card-doom" data-tilt-card="doom">
-              <div class="side-poster-art-wrap">
-                <img class="side-poster-art" src="assets/doom-card.jpg" alt="Doctor Doom" />
-              </div>
-              <div class="side-poster-body">
-                <h3 class="side-poster-title">DOOM</h3>
-                <p class="side-poster-tagline">RULE THE FUTURE</p>
-                <button type="button" class="side-join-btn" data-choose-side="doom">JOIN DOOM</button>
-              </div>
-            </article>
-
-            <article class="side-poster-card card-avengers" data-tilt-card="avengers">
-              <div class="side-poster-art-wrap">
-                <img class="side-poster-art" src="assets/avengers-card.jpg" alt="Avengers" />
-              </div>
-              <div class="side-poster-body">
-                <h3 class="side-poster-title">AVENGERS</h3>
-                <p class="side-poster-tagline">FIGHT FOR THE FUTURE</p>
-                <button type="button" class="side-join-btn" data-choose-side="avengers">JOIN AVENGERS</button>
-              </div>
-            </article>
-          </div>
-
-          <p class="hero-bottom-tagline" dir="ltr">ONE UNIVERSE. TWO SIDES. ONE FINAL BATTLE.</p>
-
-          <div class="hero-meta-chips">
-            <span class="meta-chip">
-              <svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span id="heroDateChip"></span>
-            </span>
-            <span class="meta-chip">
-              <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span id="heroTimeChip"></span>
-            </span>
-            <span class="meta-chip">
-              <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span id="heroVenueChip"></span>
-            </span>
-          </div>
-
-          <!-- Live Countdown + Faction Battle Meter -->
-          <div class="hero-widgets-row">
-            <div class="countdown-box">
-              <div class="countdown-label">العد التنازلي لانطلاق المواجهة</div>
-              <div class="countdown-grid" aria-live="polite">
-                <div class="cd-unit">
-                  <span id="cdDays" class="cd-num">00</span>
-                  <span class="cd-lbl">يوم</span>
-                </div>
-                <div class="cd-unit">
-                  <span id="cdHours" class="cd-num">00</span>
-                  <span class="cd-lbl">ساعة</span>
-                </div>
-                <div class="cd-unit">
-                  <span id="cdMins" class="cd-num">00</span>
-                  <span class="cd-lbl">دقيقة</span>
-                </div>
-                <div class="cd-unit">
-                  <span id="cdSecs" class="cd-num">00</span>
-                  <span class="cd-lbl">ثانية</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="battle-meter-card">
-              <div class="battle-meter-title">
-                <span>مؤشر المعركة المباشر</span>
-                <span id="totalRegisteredBadge" class="comic-en" style="color: var(--text-muted); font-size:0.8rem;">0 HEROES</span>
-              </div>
-              <div class="battle-bar-track" role="progressbar" aria-label="نسبة التسجيل بين الفريقين">
-                <div id="battleBarAvengers" class="battle-bar-avengers" style="width: 50%;"></div>
-              </div>
-              <div class="battle-bar-counts">
-                <span class="text-avengers">AVENGERS: <strong id="countAvengers">0</strong></span>
-                <span class="text-doom">DOOM: <strong id="countDoom">0</strong></span>
-              </div>
-            </div>
+          <div class="meta-stat">
+            <strong>2015</strong>
+            <span>سنة التأسيس</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- EVENT PASSPORT SECTION (جواز البوثات والألعاب) -->
-    <section id="passport" class="comic-section paper-bg">
-      <div class="container">
-        <div class="section-header reveal-el">
-          <span class="section-kicker">EVENT PASSPORT</span>
-          <h2 class="section-title">جواز الفعالية وزيارة الألعاب</h2>
+      <!-- Print Edition Showcase -->
+      <div class="hero-showcase">
+        <div id="featuredBookCard" class="book-frame" role="button" tabindex="0" aria-label="فتح أحدث إصدار">
+          <img id="featuredCoverImg" src="./sample-issue/page-01.svg" alt="غلاف أحدث إصدار من PHARMagazine" />
+          <div class="book-spine-crease"></div>
+        </div>
+        <div class="book-caption">
+          <strong id="featuredBookTitle">الإصدار التاسع</strong>
+          <span id="featuredOpenHint" style="cursor:pointer;">تصفح العدد ←</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Issues Archive Section -->
+  <section id="issues" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-label">الأرشيف الرقمي</div>
+          <h2 class="section-title">إصدارات PHARMagazine</h2>
+        </div>
+        <p class="section-desc">جميع الأعداد المنشورة متاحة للتصفح التفاعلي المباشر من اليمين إلى اليسار على مختلف الأجهزة.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="ابحث في الأعداد بالعنوان أو الرقم..." />
+        </div>
+        <div id="categoryPills" class="filter-pills">
+          <button class="pill-btn active" data-category="all">الكل</button>
+        </div>
+      </div>
+
+      <div id="issuesGrid" class="issues-grid">
+        <div class="empty-state">جاري تحميل الأعداد...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Tweets Section -->
+  <section id="tweets" class="section tweets-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-label">تحديث تلقائي • منصة X</div>
+          <h2 class="section-title">آخر تغريدات المجلة</h2>
+        </div>
+        <a href="https://x.com/pharmagazine1" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.84rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span class="en-sans">@pharmagazine1</span>
+        </a>
+      </div>
+
+      <div id="tweetsLayout" class="tweets-layout">
+        <div class="empty-state">جاري تحميل آخر التغريدات...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section about-section">
+    <div class="container about-grid">
+      <div class="about-media">
+        <img src="./assets/banner.jpg" alt="الهوية الرسمية لمجلة PHARMagazine" class="banner-img" />
+        <div class="about-media-caption">
+          <img src="./assets/logo.jpg" alt="شعار PHARMagazine" />
+          <div>
+            <strong class="en-sans" style="font-size:1rem;display:block;color:var(--ink-strong);">PHARMagazine</strong>
+            <span style="font-size:0.82rem;color:var(--muted);">نادي الصيدلة الطلابي • كلية الصيدلة — جامعة أم القرى</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">عن المجلة</div>
+        <h2 class="section-title">إصدار طلابي يجمع الدقة العلمية بجمال التحرير</h2>
+        <p class="section-desc" id="aboutBioText" style="margin-top:0.85rem;max-width:58ch;">
+          مجلة نادي الصيدلة الطلابي بجامعة أم القرى. هُنا نطرح آخر أخبار المجال الصحي مع مواضيع شيقة ومتنوعة لأجلكم.
+        </p>
+
+        <div class="editorial-pillars">
+          <div class="pillar-item">
+            <span class="pillar-num">01</span>
+            <strong>المستجدات الصحية والدوائية</strong>
+            <p>تغطية مبسطة وموثوقة لأحدث الأبحاث والتطورات في علم الصيدلة والرعاية السريرية.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">02</span>
+            <strong>التوعية المجتمعية</strong>
+            <p>مقالات إرشادية تصحح المفاهيم الدوائية الشائعة وتدعم الاستخدام الآمن للدواء.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">03</span>
+            <strong>منجزات طلبة الكلية</strong>
+            <p>توثيق الحملات التطوعية والمبادرات الطلابية لنادي الصيدلة داخل جامعة أم القرى ومكة المكرمة.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">04</span>
+            <strong>مساحة للكتّاب والمصممين</strong>
+            <p>بيئة تحريرية تصقل مهارات الطلبة في الكتابة العلمية، التدقيق، والإخراج الفني.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-label">هيئة التحرير</div>
+          <h2 class="section-title">تواصل معنا أو شاركنا مقالك</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-panel">
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--ink-strong);">بيانات التواصل الرسمية</h3>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:0.3rem;">
+            نسعد باستقبال مساهماتكم العلمية ومقترحاتكم للأعداد القادمة عبر القنوات الرسمية للمجلة.
+          </p>
+
+          <div class="contact-list">
+            <a id="contactXLink" href="https://x.com/pharmagazine1" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span class="contact-item-label">منصة X</span>
+              <span class="contact-item-val en-sans" id="contactXHandle">@pharmagazine1</span>
+            </a>
+
+            <a id="contactEmailLink" href="mailto:pharmagazine1@gmail.com" class="contact-item">
+              <span class="contact-item-label">البريد الإلكتروني</span>
+              <span class="contact-item-val en-sans" id="contactEmailText">pharmagazine1@gmail.com</span>
+            </a>
+
+            <div class="contact-item">
+              <span class="contact-item-label">المقر</span>
+              <span style="font-weight:600;font-size:0.9rem;" id="contactLocation">جامعة أم القرى - مكة المكرمة</span>
+            </div>
+          </div>
         </div>
 
-        <div class="passport-header-card comic-panel panel-gold reveal-el">
-          <div class="passport-player-info">
-            <div>
-              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">حامل الجواز</div>
-              <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap; margin-top:0.2rem;">
-                <strong id="passportPlayerName" style="font-size:1.3rem;">زائر</strong>
-                <span id="passportPlayerFaction" class="faction-tag tag-both">—</span>
-                <button type="button" id="changePlayerBtn" class="btn-comic btn-paper btn-sm" style="padding:0.25rem 0.65rem; font-size:0.76rem;">تغيير الاسم</button>
+        <div class="form-panel">
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--ink-strong);margin-bottom:1.1rem;">نموذج المراسلة والمشاركات</h3>
+          <form id="contactForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="msgName">الاسم الكامل *</label>
+                <input id="msgName" name="name" type="text" required placeholder="الاسم الثلاثي" />
+              </div>
+              <div class="form-group">
+                <label for="msgEmail">البريد الإلكتروني</label>
+                <input id="msgEmail" name="email" type="email" placeholder="name@example.com" />
+              </div>
+              <div class="form-group full">
+                <label for="msgType">الموضوع</label>
+                <select id="msgType" name="type">
+                  <option value="مشاركة مقال علمي">مشاركة مقال علمي</option>
+                  <option value="الانضمام لهيئة التحرير">الانضمام لهيئة التحرير</option>
+                  <option value="اقتراح للعدد القادم">اقتراح للعدد القادم</option>
+                  <option value="استفسار عام">استفسار عام</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="msgContent">الرسالة *</label>
+                <textarea id="msgContent" name="message" rows="4" required placeholder="اكتب رسالتك أو ملخص مقالك هنا..."></textarea>
               </div>
             </div>
-
-            <div class="passport-stats-pills">
-              <div class="passport-stat-box">
-                <span class="passport-stat-val" id="passportStampsCount">0 / 0</span>
-                <span class="passport-stat-lbl">بوثات مكتملة</span>
-              </div>
-              <div class="passport-stat-box">
-                <span class="passport-stat-val" id="passportPointsVal" style="color:var(--doom-green);">0</span>
-                <span class="passport-stat-lbl">مجموع النقاط</span>
-              </div>
+            <div style="margin-top:1.15rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem;">
+              <button type="submit" class="btn btn-primary" id="sendMsgBtn">إرسال لهيئة التحرير</button>
+              <div id="formStatus" class="form-status"></div>
             </div>
-          </div>
-
-          <div class="passport-progress-track">
-            <div id="passportProgressBar" class="passport-progress-fill" style="width: 0%;"></div>
-          </div>
-
-          <form id="manualBoothForm" class="manual-booth-form">
-            <input id="manualBoothCode" class="comic-input" type="text" dir="ltr" placeholder="امسح باركود أي لعبة أو أدخل كود البوث هنا (مثال: DOOM-LAB)" />
-            <button type="submit" class="btn-comic btn-green btn-sm" style="white-space:nowrap;">تأكيد الزيارة</button>
           </form>
         </div>
-
-        <div id="passportBoothsGrid" class="passport-grid"></div>
       </div>
-    </section>
-
-    <!-- LIVE LEADERBOARD SECTION (لوحة المتصدرين) -->
-    <section id="leaderboard" class="comic-section">
-      <div class="container">
-        <div class="section-header reveal-el">
-          <span class="section-kicker">LIVE LEADERBOARD</span>
-          <h2 class="section-title">لوحة المتصدرين والنقاط</h2>
-        </div>
-
-        <div class="team-points-bar comic-panel reveal-el">
-          <div class="battle-meter-title" style="margin-bottom:0.6rem;">
-            <span class="text-avengers comic-en">AVENGERS: <strong id="lbAvengersPts">0</strong> PTS</span>
-            <span style="font-size:0.84rem; color:var(--text-muted);">مجموع نقاط المعسكرين</span>
-            <span class="text-doom comic-en">DOOM: <strong id="lbDoomPts">0</strong> PTS</span>
-          </div>
-          <div class="battle-bar-track">
-            <div id="lbTeamBarAvengers" class="battle-bar-avengers" style="width: 50%;"></div>
-          </div>
-        </div>
-
-        <div id="leaderboardPodium" class="podium-grid reveal-el"></div>
-
-        <div class="leaderboard-controls reveal-el">
-          <input id="lbSearchInput" class="comic-input" type="text" placeholder="ابحث عن اسمك في الترتيب..." />
-        </div>
-
-        <div class="admin-table-wrap reveal-el">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th style="width:70px;">المركز</th>
-                <th>الاسم</th>
-                <th>الفصيل</th>
-                <th>البوثات المزارة</th>
-                <th>النقاط</th>
-              </tr>
-            </thead>
-            <tbody id="leaderboardTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Organizers Section (فريق مبادرون × فريق ترياق) -->
-    <section id="organizers" class="comic-section paper-bg">
-      <div class="container">
-        <div class="section-header reveal-el">
-          <span class="section-kicker">THE ALLIANCE</span>
-          <h2 class="section-title">الفرق المنظمة للفعالية</h2>
-        </div>
-
-        <div id="organizersGrid" class="organizers-grid"></div>
-      </div>
-    </section>
-
-    <!-- Event Details & Venue Info -->
-    <section id="details" class="comic-section">
-      <div class="container">
-        <div class="section-header reveal-el">
-          <span class="section-kicker">EVENT INTEL</span>
-          <h2 class="section-title">تفاصيل الزمان والمكان</h2>
-        </div>
-
-        <div class="info-grid">
-          <div class="comic-panel panel-gold info-box reveal-el">
-            <div class="info-icon" style="color: var(--text-main);">
-              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <h3>التاريخ والوقت</h3>
-            <p id="infoDate" style="color:#fff;"></p>
-            <p id="infoTime" style="font-size:0.9rem; margin-top:0.25rem;"></p>
-          </div>
-
-          <div class="comic-panel panel-doom info-box reveal-el">
-            <div class="info-icon" style="color: var(--doom-green);">
-              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <h3>موقع الفعالية</h3>
-            <p id="infoVenue" style="color:#fff;"></p>
-            <p id="infoAddress" style="font-size:0.9rem; margin-top:0.25rem;"></p>
-            <a id="infoMapBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-comic btn-green btn-sm" style="margin-top:0.85rem;">فتح الخريطة</a>
-          </div>
-
-          <div class="comic-panel panel-avengers info-box reveal-el">
-            <div class="info-icon" style="color: var(--avengers-red);">
-              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
-            </div>
-            <h3>التذاكر والدخول</h3>
-            <p id="infoTicket" style="color:#fff;"></p>
-            <p id="infoAudience" style="font-size:0.9rem; margin-top:0.25rem;"></p>
-          </div>
-
-          <div class="comic-panel info-box reveal-el">
-            <div class="info-icon" style="color: var(--text-main);">
-              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
-            <h3>للتواصل والاستفسار</h3>
-            <p id="infoPhone" dir="ltr" style="color:#fff;"></p>
-            <p id="infoEmail" style="font-size:0.88rem; margin-top:0.25rem;" dir="ltr"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="comic-section">
-      <div class="container">
-        <div class="section-header reveal-el">
-          <span class="section-kicker">Q&amp;A</span>
-          <h2 class="section-title">الأسئلة الشائعة</h2>
-        </div>
-
-        <div id="faqList" class="faq-list"></div>
-      </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="comic-en" style="font-size: 1.3rem; color: #fff;">DOOMSDAY: AVENGERS VS DOCTOR DOOM</div>
-        <p id="footerNote" style="margin: 0.35rem 0 0; color: var(--text-muted); font-weight: 600; font-size:0.9rem;"></p>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <img src="./assets/logo.jpg" alt="PHARMagazine" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name" style="color:#fff;">PHARMagazine</span>
+            <span class="brand-sub" style="color:#9eb3c8;">مجلة نادي الصيدلة الطلابي — جامعة أم القرى</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#home">الرئيسية</a>
+          <a href="#issues">الأرشيف</a>
+          <a href="#about">عن المجلة</a>
+          <a href="#contact">تواصل معنا</a>
+          <a href="./admin.html">لوحة التحرير</a>
+        </div>
       </div>
 
-      <div class="footer-links">
-        <a href="#top" class="btn-comic btn-paper btn-sm">العودة للأعلى</a>
-        <a href="admin.html" class="btn-comic btn-green btn-sm">لوحة تحكم الإدارة</a>
+      <div class="footer-bottom">
+        <div>© <span id="currentYear">2026</span> PHARMagazine — نادي الصيدلة الطلابي بجامعة أم القرى.</div>
+        <div class="credit-colophon">MADE BY @dr0ghost</div>
       </div>
     </div>
   </footer>
 
-  <!-- Mandatory Player Identity Gate Modal -->
-  <div id="playerGateModal" class="gate-modal" role="dialog" aria-modal="true" aria-labelledby="gateModalTitle">
-    <div class="gate-modal-card comic-panel">
-      <div style="text-align:center; margin-bottom:1.2rem;">
-        <span class="section-kicker" style="margin-bottom:0.55rem;">DOOMSDAY • ACCESS PASS</span>
-        <h2 id="gateModalTitle" style="margin:0; font-size:1.55rem; font-weight:900;">سجّل اسمك لدخول الفعالية</h2>
-        <p style="margin:0.35rem 0 0; font-size:0.9rem; color:var(--text-muted); font-weight:600;">
-          ادخل باسمك (العادي أو الثنائي) ليتم احتساب زيارات البوثات ونقاطك في لوحة المتصدرين
-        </p>
-        <div id="gatePendingBoothNotice" class="gate-booth-notice" style="display:none;"></div>
-      </div>
-
-      <form id="playerGateForm">
-        <div class="form-group" style="margin-bottom:1rem;">
-          <label class="form-label" for="gatePlayerName">الاسم أو الاسم الثنائي *</label>
-          <input id="gatePlayerName" class="comic-input" type="text" required minlength="2" placeholder="مثال: محمد لبني" autocomplete="name" />
-          <p id="gateErrorMsg" style="display:none; margin:0.45rem 0 0; color:#ff6b6b; font-size:0.84rem; font-weight:800;"></p>
-        </div>
-
-        <div class="form-group" style="margin-bottom:1.25rem;">
-          <span class="form-label">اختر فصيلك *</span>
-          <div class="faction-selector">
-            <label class="faction-option">
-              <input type="radio" name="gateFaction" value="doom" checked />
-              <div class="faction-option-card opt-doom">
-                <div class="comic-en" style="font-size:1.05rem;">DOOM</div>
-                <div style="font-size:0.8rem;">فريق دكتور دووم</div>
-              </div>
-            </label>
-            <label class="faction-option">
-              <input type="radio" name="gateFaction" value="avengers" />
-              <div class="faction-option-card opt-avengers">
-                <div class="comic-en" style="font-size:1.05rem;">AVENGERS</div>
-                <div style="font-size:0.8rem;">فريق الأبطال</div>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <div style="display:flex; gap:0.65rem;">
-          <button id="gateSubmitBtn" type="submit" class="btn-comic btn-green" style="flex:1; font-size:1rem;">
-            دخول وتفعيل جواز الفعالية
-          </button>
-          <button id="gateCancelBtn" type="button" class="btn-comic btn-paper btn-sm" style="display:none;">إلغاء</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="comicToast" class="comic-toast" role="status" aria-live="polite"></div>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase-config.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/app.js"></script>
+  <script src="./js/config.js?v=3"></script>
+  <script src="./js/supabase-client.js?v=3"></script>
+  <script src="./js/main.js?v=3"></script>
 </body>
 </html>
