@@ -1,36 +1,49 @@
 /* ==========================================================================
-   DOOMSDAY: AVENGERS VS DOCTOR DOOM — COMIC BOOK DESIGN SYSTEM
+   DOOMSDAY: AVENGERS VS DOCTOR DOOM — CINEMATIC DARK DESIGN SYSTEM
+   Inspired by "WHOSE SIDE ARE YOU ON?" — Dark Matte + Emerald & Crimson
    Organized by: فريق مبادرون × فريق ترياق
    ========================================================================== */
 
 :root {
-  --ink: #0a0a0d;
-  --ink-soft: #161922;
-  --panel-dark: #131720;
-  --panel-darker: #0c0f15;
-  --paper: #fbfaf3;
-  --paper-alt: #f2efe2;
+  --bg-black: #050608;
+  --bg-elevated: #0d0f14;
+  --bg-card: #12151c;
+  --bg-card-hover: #181c26;
 
-  --avengers-red: #e62429;
-  --avengers-red-dark: #b31217;
-  --stark-gold: #ffd400;
-  --hero-blue: #1a66ff;
+  --text-main: #f4f6fa;
+  --text-muted: #9aa1b0;
+  --text-dim: #737a89;
 
-  --doom-green: #00d957;
-  --doom-green-dark: #0a6e31;
-  --doom-metal: #c8d3dc;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
-  --border-w: 4px;
-  --border-w-sm: 3px;
-  --shadow-comic: 6px 6px 0 var(--ink);
-  --shadow-comic-lg: 10px 10px 0 var(--ink);
-  --shadow-comic-sm: 4px 4px 0 var(--ink);
-  --shadow-green: 6px 6px 0 var(--doom-green);
-  --shadow-red: 6px 6px 0 var(--avengers-red);
-  --shadow-gold: 6px 6px 0 var(--stark-gold);
+  /* Avengers Crimson */
+  --avengers-red: #e53935;
+  --avengers-btn: #a8242b;
+  --avengers-btn-hover: #c52c34;
+  --avengers-surface: #240c0f;
+  --avengers-border: rgba(229, 57, 53, 0.38);
+  --avengers-glow: 0 0 32px rgba(229, 57, 53, 0.22);
+
+  /* Doctor Doom Emerald */
+  --doom-green: #46c954;
+  --doom-btn: #3b7a36;
+  --doom-btn-hover: #499442;
+  --doom-surface: #0f2313;
+  --doom-border: rgba(70, 201, 84, 0.36);
+  --doom-glow: 0 0 32px rgba(70, 201, 84, 0.2);
+
+  /* Neutral Gold / Highlight */
+  --stark-gold: #e5b84b;
+  --doom-metal: #b6c0cc;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-soft: 0 18px 42px rgba(0, 0, 0, 0.6);
 
   --font-ar: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
-  --font-comic-en: 'Bangers', 'Anton', Impact, 'Arial Black', sans-serif;
+  --font-display: 'Montserrat', 'Cairo', system-ui, sans-serif;
 }
 
 *,
@@ -46,16 +59,264 @@ html {
 body {
   margin: 0;
   font-family: var(--font-ar);
-  background-color: var(--panel-darker);
-  color: var(--paper);
+  background-color: var(--bg-black);
+  color: var(--text-main);
   line-height: 1.65;
   overflow-x: hidden;
-  /* Subtle comic halftone background */
   background-image:
-    radial-gradient(rgba(0, 217, 87, 0.08) 1.5px, transparent 1.5px),
-    radial-gradient(rgba(230, 36, 41, 0.07) 1.5px, transparent 1.5px);
-  background-size: 24px 24px;
-  background-position: 0 0, 12px 12px;
+    radial-gradient(circle at 12% 14%, rgba(59, 122, 54, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(168, 36, 43, 0.15) 0%, transparent 42%);
+  background-attachment: fixed;
+  transition: background-color 0.5s ease;
+}
+
+/* Subtle film grain & ambient faction hover aura */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.55s ease, background 0.55s ease;
+}
+
+body.theme-hover-doom::after {
+  opacity: 1;
+  background: radial-gradient(circle at 25% 28%, rgba(70, 201, 84, 0.18), transparent 55%);
+}
+
+body.theme-hover-avengers::after {
+  opacity: 1;
+  background: radial-gradient(circle at 75% 28%, rgba(229, 57, 53, 0.2), transparent 55%);
+}
+
+/* Top Scroll Progress Line */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--doom-green), #ffffff 50%, var(--avengers-red));
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* Ambient Embers Canvas */
+#ambientCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Crisp Inline SVG Icons */
+.ui-icon {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ui-icon-lg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Keyframe Animations */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes cardSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes energyFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes tickPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-center-head {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.side-poster-card.card-doom {
+  animation: cardSlideLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.side-poster-card.card-avengers {
+  animation: cardSlideRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-bottom-tagline {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.hero-widgets-row {
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+/* Scroll Reveal Classes */
+.reveal-el {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-el.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cd-num.tick {
+  animation: tickPulse 0.32s ease;
+}
+
+/* Dynamic cursor spotlight on poster cards */
+.side-poster-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.side-poster-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.12),
+    transparent 65%
+  );
+}
+
+.side-poster-card:hover::before {
+  opacity: 1;
+}
+
+/* Shimmer sweep on CTA buttons */
+.side-join-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.side-join-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: left 0.55s ease;
+}
+
+.side-join-btn:hover::after {
+  left: 140%;
+}
+
+/* Animated Battle Bar Energy */
+.battle-bar-avengers {
+  background: linear-gradient(90deg, #8e1b21, #e53935, #8e1b21);
+  background-size: 200% 100%;
+  animation: energyFlow 3.5s linear infinite;
+}
+
+.battle-bar-track {
+  background: linear-gradient(90deg, #255822, #46c954, #255822);
+  background-size: 200% 100%;
+  animation: energyFlow 3.5s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-el {
+    opacity: 1;
+    transform: none;
+  }
+  #ambientCanvas {
+    display: none;
+  }
 }
 
 img {
@@ -75,32 +336,27 @@ textarea {
   font-family: inherit;
 }
 
-/* Utilities */
 .container {
-  width: min(1200px, 92%);
+  width: min(1160px, 92%);
   margin-inline: auto;
 }
 
 .comic-en {
-  font-family: var(--font-comic-en);
-  letter-spacing: 0.06em;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.halftone-overlay {
-  background-image: radial-gradient(rgba(10, 10, 13, 0.25) 1.5px, transparent 1.5px);
-  background-size: 8px 8px;
+  font-weight: 800;
 }
 
 /* ==========================================================================
-   ANNOUNCEMENT TICKER BAR
+   ANNOUNCEMENT BAR
    ========================================================================== */
 .announcement-bar {
-  background: var(--stark-gold);
-  color: var(--ink);
-  border-bottom: var(--border-w) solid var(--ink);
-  font-weight: 800;
-  font-size: 0.95rem;
+  background: linear-gradient(90deg, #0f2313 0%, #151821 50%, #240c0f 100%);
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-subtle);
+  font-weight: 700;
+  font-size: 0.88rem;
   padding: 0.55rem 1rem;
   text-align: center;
   position: relative;
@@ -118,10 +374,9 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(12, 15, 21, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: var(--border-w) solid var(--ink);
-  box-shadow: 0 4px 0 var(--doom-green);
+  background: rgba(5, 6, 8, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .nav-inner {
@@ -141,19 +396,18 @@ textarea {
 }
 
 .brand-badge {
-  background: var(--avengers-red);
+  background: linear-gradient(135deg, var(--doom-btn), var(--avengers-btn));
   color: #fff;
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: 3px 3px 0 var(--doom-green);
-  padding: 0.2rem 0.65rem;
-  font-size: 1.4rem;
-  line-height: 1.1;
-  transform: skewX(-8deg);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.7rem;
+  font-size: 1.05rem;
+  line-height: 1.2;
 }
 
 .brand-sub {
-  font-size: 0.78rem;
-  color: var(--doom-metal);
+  font-size: 0.76rem;
+  color: var(--text-muted);
   font-weight: 700;
   display: block;
   white-space: nowrap;
@@ -162,7 +416,7 @@ textarea {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -172,18 +426,27 @@ textarea {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
-  padding: 0.45rem 0.75rem;
-  font-weight: 800;
+  padding: 0.48rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
   font-size: 0.9rem;
-  border: 2px solid transparent;
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  color: var(--text-muted);
+  transition: color 0.16s ease, background 0.16s ease;
 }
 
 .nav-links a:hover {
-  background: var(--stark-gold);
-  color: var(--ink);
-  border-color: var(--ink);
-  transform: translateY(-2px);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-links a.nav-cta-link {
+  background: var(--avengers-btn);
+  color: #fff;
+  margin-inline-start: 0.25rem;
+}
+
+.nav-links a.nav-cta-link:hover {
+  background: var(--avengers-btn-hover);
 }
 
 .nav-actions {
@@ -203,128 +466,111 @@ textarea {
 
 .mobile-menu-btn {
   display: none;
-  background: var(--stark-gold);
-  color: var(--ink);
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  padding: 0.4rem 0.75rem;
-  font-weight: 900;
+  background: var(--bg-card);
+  color: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.8rem;
+  font-weight: 800;
   font-size: 1.1rem;
   cursor: pointer;
 }
 
 /* ==========================================================================
-   COMIC BUTTONS
+   BUTTONS
    ========================================================================== */
 .btn-comic {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.45rem;
-  font-weight: 900;
-  font-size: 1rem;
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: var(--shadow-comic-sm);
+  padding: 0.72rem 1.35rem;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+  transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   text-align: center;
 }
 
 .btn-comic:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--ink);
+  transform: translateY(-2px);
 }
 
 .btn-comic:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--ink);
+  transform: translateY(0);
 }
 
 .btn-red {
-  background: var(--avengers-red);
+  background: var(--avengers-btn);
   color: #fff;
+  border-color: rgba(229, 57, 53, 0.45);
 }
 
 .btn-red:hover {
-  background: #ff2e34;
+  background: var(--avengers-btn-hover);
+  box-shadow: var(--avengers-glow);
 }
 
 .btn-green {
-  background: var(--doom-green);
-  color: var(--ink);
+  background: var(--doom-btn);
+  color: #fff;
+  border-color: rgba(70, 201, 84, 0.45);
 }
 
 .btn-green:hover {
-  background: #1bf06d;
+  background: var(--doom-btn-hover);
+  box-shadow: var(--doom-glow);
 }
 
 .btn-gold {
-  background: var(--stark-gold);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  border-color: var(--border-strong);
 }
 
 .btn-gold:hover {
-  background: #ffe138;
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .btn-paper {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.btn-paper:hover {
+  background: var(--bg-card-hover);
 }
 
 .btn-dark {
-  background: var(--panel-dark);
-  color: var(--paper);
-  border-color: var(--doom-metal);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border-color: var(--border-subtle);
 }
 
 .btn-sm {
-  padding: 0.45rem 0.9rem;
-  font-size: 0.85rem;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.84rem;
 }
 
 /* ==========================================================================
-   HERO COMIC COVER SECTION
+   HERO — "CHOOSE YOUR SIDE" CINEMATIC SPLIT SHOWCASE
    ========================================================================== */
 .hero-section {
   position: relative;
-  padding: 3rem 0 4rem;
-  overflow: hidden;
-  border-bottom: 6px solid var(--ink);
-  background:
-    linear-gradient(125deg, rgba(230, 36, 41, 0.22) 0%, rgba(12, 15, 21, 0.92) 48%, rgba(0, 217, 87, 0.22) 100%);
+  padding: 2.2rem 0 3.6rem;
 }
 
-.hero-cover-frame {
+.hero-choice-shell {
+  background: linear-gradient(180deg, #0d0f14 0%, #090b0f 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 26px;
+  padding: 2.2rem 2rem 2rem;
+  box-shadow: var(--shadow-soft);
   position: relative;
-  border: 6px solid var(--ink);
-  box-shadow: var(--shadow-comic-lg);
-  background: var(--panel-dark);
   overflow: hidden;
-}
-
-.hero-bg-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.48;
-  filter: contrast(1.12) saturate(1.15);
-  z-index: 0;
-}
-
-.hero-overlay {
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(
-    90deg,
-    rgba(10, 10, 13, 0.88) 0%,
-    rgba(10, 10, 13, 0.68) 50%,
-    rgba(10, 10, 13, 0.88) 100%
-  );
-  padding: 2.5rem 2.2rem;
 }
 
 .hero-top-strip {
@@ -332,142 +578,283 @@ textarea {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
 }
 
 .issue-box {
-  background: var(--paper);
-  color: var(--ink);
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: 4px 4px 0 var(--avengers-red);
-  padding: 0.35rem 0.9rem;
-  font-weight: 900;
-  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.78rem;
 }
 
 .organizers-ribbon {
-  background: var(--ink);
-  color: var(--stark-gold);
-  border: var(--border-w-sm) solid var(--stark-gold);
-  padding: 0.35rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e6ef;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.3rem 1rem;
   font-weight: 800;
-  font-size: 0.95rem;
-  transform: skewX(-6deg);
+  font-size: 0.85rem;
 }
 
-.organizers-ribbon span {
-  display: inline-block;
-  transform: skewX(6deg);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 2rem;
-  align-items: center;
+.hero-center-head {
+  text-align: center;
+  margin-bottom: 1.8rem;
 }
 
 .hero-english-title {
   margin: 0;
-  font-size: clamp(2.5rem, 6vw, 4.7rem);
-  line-height: 0.98;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.2vw, 3.65rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
   color: #fff;
-  text-shadow:
-    4px 4px 0 var(--ink),
-    -2px -2px 0 var(--ink),
-    0 0 24px rgba(0, 217, 87, 0.35);
+  text-transform: uppercase;
 }
 
 .hero-english-title .vs-spark {
-  display: inline-block;
-  background: var(--stark-gold);
-  color: var(--ink);
-  border: var(--border-w-sm) solid var(--ink);
-  padding: 0.05rem 0.6rem;
+  color: var(--text-muted);
   margin-inline: 0.35rem;
-  transform: rotate(-6deg);
-  text-shadow: none;
-  box-shadow: 4px 4px 0 var(--avengers-red);
+  font-size: 0.72em;
 }
 
 .hero-english-title .avengers-word {
-  color: #ff474c;
+  color: var(--avengers-red);
 }
 
 .hero-english-title .doom-word {
   color: var(--doom-green);
 }
 
+.hero-kicker-sub {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.82rem, 1.5vw, 1rem);
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
 .hero-arabic-title {
-  margin: 0.75rem 0 0.9rem;
-  font-size: clamp(1.5rem, 3vw, 2.35rem);
-  font-weight: 900;
-  color: var(--stark-gold);
-  text-shadow: 3px 3px 0 var(--ink);
+  margin: 0.65rem 0 0.4rem;
+  font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+  font-weight: 800;
+  color: #eef1f7;
 }
 
 .hero-subtitle {
-  margin: 0 0 1.5rem;
-  font-size: 1.08rem;
-  color: #f3f5f8;
-  max-width: 60ch;
-  background: rgba(10, 10, 13, 0.72);
-  border-right: 5px solid var(--doom-green);
-  padding: 0.85rem 1.1rem;
+  margin: 0 auto;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  max-width: 64ch;
 }
 
-.hero-cta-row {
+/* TWO SPLIT POSTER CARDS (DOOM vs AVENGERS) */
+.side-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  max-width: 820px;
+  margin: 0 auto 1.75rem;
+  direction: ltr; /* Keep DOOM on left and AVENGERS on right just like the poster */
+}
+
+.side-poster-card {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-bottom: 1.5rem;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  position: relative;
 }
 
+.side-poster-card:hover {
+  transform: translateY(-4px);
+}
+
+.side-poster-card.card-doom {
+  background: linear-gradient(180deg, #0b110d 0%, #102513 68%, #0d1d0f 100%);
+  border-color: var(--doom-border);
+}
+
+.side-poster-card.card-doom:hover {
+  box-shadow: var(--doom-glow);
+}
+
+.side-poster-card.card-avengers {
+  background: linear-gradient(180deg, #12090a 0%, #270c0f 68%, #1d090b 100%);
+  border-color: var(--avengers-border);
+}
+
+.side-poster-card.card-avengers:hover {
+  box-shadow: var(--avengers-glow);
+}
+
+.side-poster-art-wrap {
+  position: relative;
+  aspect-ratio: 3 / 3.4;
+  overflow: hidden;
+  background: #08090c;
+}
+
+.side-poster-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.35s ease;
+}
+
+.side-poster-card:hover .side-poster-art {
+  transform: scale(1.04);
+}
+
+.side-poster-card.card-doom .side-poster-art-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, #102513 100%);
+}
+
+.side-poster-card.card-avengers .side-poster-art-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, #270c0f 100%);
+}
+
+.side-poster-body {
+  padding: 1.1rem 1rem 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.side-poster-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 2.05rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.card-doom .side-poster-title {
+  color: var(--doom-green);
+}
+
+.card-avengers .side-poster-title {
+  color: var(--avengers-red);
+}
+
+.side-poster-tagline {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 1.3vw, 0.85rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.side-join-btn {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: none;
+  font-family: var(--font-display);
+  font-size: clamp(0.78rem, 1.4vw, 0.98rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.card-doom .side-join-btn {
+  background: var(--doom-btn);
+}
+
+.card-doom .side-join-btn:hover {
+  background: var(--doom-btn-hover);
+  box-shadow: 0 8px 22px rgba(70, 201, 84, 0.28);
+}
+
+.card-avengers .side-join-btn {
+  background: var(--avengers-btn);
+}
+
+.card-avengers .side-join-btn:hover {
+  background: var(--avengers-btn-hover);
+  box-shadow: 0 8px 22px rgba(229, 57, 53, 0.3);
+}
+
+.hero-bottom-tagline {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 1.8vw, 1.12rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #fff;
+  text-transform: uppercase;
+  margin: 0 0 1.65rem;
+}
+
+/* Event Meta Chips + Countdown + Battle Meter below the poster cards */
 .hero-meta-chips {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.75rem;
+  margin-bottom: 1.6rem;
 }
 
 .meta-chip {
-  background: var(--paper);
-  color: var(--ink);
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  padding: 0.45rem 0.9rem;
-  font-weight: 800;
-  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e9ecf4;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-weight: 700;
+  font-size: 0.88rem;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
 }
 
-/* Countdown & Battle Meter Card */
-.hero-side-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+.hero-widgets-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+  max-width: 820px;
+  margin-inline: auto;
 }
 
 .countdown-box {
-  background: var(--paper);
-  color: var(--ink);
-  border: var(--border-w) solid var(--ink);
-  box-shadow: var(--shadow-green);
-  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
   text-align: center;
 }
 
 .countdown-label {
   display: inline-block;
-  background: var(--ink);
-  color: var(--stark-gold);
-  padding: 0.2rem 0.8rem;
-  font-weight: 900;
-  font-size: 0.85rem;
-  margin-bottom: 0.9rem;
-  transform: rotate(-1.5deg);
+  color: var(--text-muted);
+  font-weight: 800;
+  font-size: 0.84rem;
+  margin-bottom: 0.75rem;
 }
 
 .countdown-grid {
@@ -477,55 +864,57 @@ textarea {
 }
 
 .cd-unit {
-  background: var(--panel-dark);
-  color: #fff;
-  border: 3px solid var(--ink);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
   padding: 0.55rem 0.25rem;
 }
 
 .cd-num {
   display: block;
-  font-family: var(--font-comic-en);
-  font-size: 1.85rem;
-  line-height: 1;
-  color: var(--doom-green);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #fff;
 }
 
 .cd-lbl {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: var(--doom-metal);
+  color: var(--text-muted);
 }
 
-/* Faction Battle Meter */
 .battle-meter-card {
-  background: var(--panel-dark);
-  color: var(--paper);
-  border: var(--border-w) solid var(--ink);
-  box-shadow: var(--shadow-red);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .battle-meter-title {
-  margin: 0 0 0.7rem;
-  font-weight: 900;
-  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+  font-weight: 800;
+  font-size: 0.9rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .battle-bar-track {
-  height: 24px;
-  border: 3px solid var(--ink);
-  background: var(--doom-green);
+  height: 14px;
+  border-radius: 999px;
+  background: var(--doom-btn);
   display: flex;
   overflow: hidden;
-  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .battle-bar-avengers {
-  background: var(--avengers-red);
+  background: var(--avengers-btn);
   height: 100%;
   transition: width 0.4s ease;
 }
@@ -533,13 +922,13 @@ textarea {
 .battle-bar-counts {
   display: flex;
   justify-content: space-between;
-  margin-top: 0.55rem;
-  font-size: 0.85rem;
+  margin-top: 0.7rem;
+  font-size: 0.84rem;
   font-weight: 800;
 }
 
 .text-avengers {
-  color: #ff5b60;
+  color: #ff6b6b;
 }
 
 .text-doom {
@@ -547,147 +936,133 @@ textarea {
 }
 
 /* ==========================================================================
-   SECTIONS & COMIC HEADERS
+   SECTIONS & HEADERS
    ========================================================================== */
 .comic-section {
-  padding: 4.2rem 0;
+  padding: 4rem 0;
   position: relative;
 }
 
 .comic-section.paper-bg {
-  background-color: var(--paper);
-  color: var(--ink);
-  border-top: 5px solid var(--ink);
-  border-bottom: 5px solid var(--ink);
-  background-image: radial-gradient(rgba(10, 10, 13, 0.08) 1.2px, transparent 1.2px);
-  background-size: 16px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: 2.8rem;
+  margin-bottom: 2.5rem;
 }
 
 .section-kicker {
   display: inline-block;
-  background: var(--stark-gold);
-  color: var(--ink);
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  padding: 0.25rem 1rem;
-  font-weight: 900;
-  font-size: 0.9rem;
-  margin-bottom: 0.85rem;
-  transform: rotate(-1.5deg);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.28rem 1rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.8rem;
 }
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.8rem, 3.8vw, 2.75rem);
+  font-size: clamp(1.65rem, 3.4vw, 2.45rem);
   font-weight: 900;
-  line-height: 1.2;
-}
-
-.comic-section:not(.paper-bg) .section-title {
   color: #fff;
-  text-shadow: 4px 4px 0 var(--ink);
+  line-height: 1.25;
 }
 
 /* ==========================================================================
-   COMIC PANELS & CARDS
+   CARDS & PANELS
    ========================================================================== */
-.comic-panel {
-  background: var(--paper);
-  color: var(--ink);
-  border: var(--border-w) solid var(--ink);
-  box-shadow: var(--shadow-comic);
-  padding: 1.6rem;
-  position: relative;
-}
-
+.comic-panel,
 .comic-panel-dark {
-  background: var(--panel-dark);
-  color: var(--paper);
-  border: var(--border-w) solid var(--ink);
-  box-shadow: var(--shadow-comic);
-  padding: 1.6rem;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.55rem;
   position: relative;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 .panel-avengers {
-  border-top: 8px solid var(--avengers-red);
-  box-shadow: var(--shadow-red);
+  border-color: var(--avengers-border);
+  background: linear-gradient(180deg, rgba(36, 12, 15, 0.55) 0%, var(--bg-card) 100%);
 }
 
 .panel-doom {
-  border-top: 8px solid var(--doom-green);
-  box-shadow: var(--shadow-green);
+  border-color: var(--doom-border);
+  background: linear-gradient(180deg, rgba(15, 35, 19, 0.55) 0%, var(--bg-card) 100%);
 }
 
 .panel-gold {
-  border-top: 8px solid var(--stark-gold);
-  box-shadow: var(--shadow-gold);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
-/* Story / About Section */
+/* Story Section */
 .story-lead {
-  max-width: 820px;
+  max-width: 780px;
   margin: 0 auto 2.2rem;
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   text-align: center;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
 .factions-clash-grid {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  gap: 1.5rem;
+  gap: 1.35rem;
   align-items: stretch;
-  margin-bottom: 2.2rem;
+  margin-bottom: 2rem;
 }
 
 .vs-medallion {
   align-self: center;
-  width: 78px;
-  height: 78px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: var(--stark-gold);
-  color: var(--ink);
-  border: 5px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--ink);
+  background: var(--bg-elevated);
+  color: #fff;
+  border: 1px solid var(--border-strong);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-comic-en);
-  font-size: 2.2rem;
-  transform: rotate(-8deg);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
 }
 
 .highlights-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.2rem;
+  gap: 1.15rem;
 }
 
 .highlight-card {
-  background: var(--ink);
-  color: var(--paper);
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: 5px 5px 0 var(--stark-gold);
-  padding: 1.2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
   text-align: center;
 }
 
 .highlight-num {
-  font-family: var(--font-comic-en);
-  font-size: 2.4rem;
-  color: var(--stark-gold);
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
 }
 
 .highlight-label {
-  font-weight: 800;
-  font-size: 1rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -695,8 +1070,8 @@ textarea {
    ========================================================================== */
 .organizers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 1.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
 }
 
 .org-card {
@@ -712,48 +1087,51 @@ textarea {
 }
 
 .org-icon-box {
-  width: 68px;
-  height: 68px;
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2rem;
+  font-size: 1.8rem;
   flex-shrink: 0;
-  background: var(--stark-gold);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .org-card.theme-avengers .org-icon-box {
-  background: var(--avengers-red);
-  color: #fff;
+  background: var(--avengers-surface);
+  border-color: var(--avengers-border);
 }
 
 .org-card.theme-doom .org-icon-box {
-  background: var(--doom-green);
-  color: var(--ink);
+  background: var(--doom-surface);
+  border-color: var(--doom-border);
 }
 
 .org-name {
   margin: 0;
-  font-size: 1.55rem;
+  font-size: 1.4rem;
   font-weight: 900;
+  color: #fff;
 }
 
 .org-en {
-  font-size: 0.9rem;
-  color: #555;
+  font-size: 0.8rem;
+  color: var(--text-muted);
   display: block;
 }
 
 .org-role-badge {
   display: inline-block;
   align-self: flex-start;
-  background: var(--ink);
-  color: var(--stark-gold);
-  padding: 0.25rem 0.75rem;
-  font-size: 0.82rem;
-  font-weight: 800;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e4e8f0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.22rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 /* ==========================================================================
@@ -763,104 +1141,116 @@ textarea {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.6rem;
   margin-bottom: 2rem;
 }
 
 .filter-pill {
-  background: var(--paper);
-  color: var(--ink);
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  padding: 0.45rem 1.15rem;
-  font-weight: 800;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.48rem 1.15rem;
+  font-weight: 700;
+  font-size: 0.88rem;
   cursor: pointer;
-  transition: transform 0.12s ease, background 0.15s ease;
+  transition: all 0.16s ease;
 }
 
 .filter-pill.active,
 .filter-pill:hover {
-  background: var(--stark-gold);
-  transform: translate(-2px, -2px);
+  background: #fff;
+  color: var(--bg-black);
+  border-color: #fff;
 }
 
 .schedule-list {
   display: grid;
-  gap: 1.25rem;
-  max-width: 920px;
+  gap: 1rem;
+  max-width: 880px;
   margin-inline: auto;
 }
 
 .schedule-item {
   display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 1.25rem;
+  grid-template-columns: 120px 1fr;
+  gap: 1.2rem;
   align-items: start;
 }
 
 .schedule-time-badge {
-  background: var(--ink);
-  color: var(--stark-gold);
-  border: var(--border-w-sm) solid var(--ink);
-  padding: 0.65rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.7rem;
   text-align: center;
-  font-weight: 900;
-  font-size: 1.05rem;
-  box-shadow: 4px 4px 0 var(--doom-green);
+  font-weight: 800;
+  font-size: 0.96rem;
 }
 
 .schedule-item.faction-avengers .schedule-time-badge {
-  box-shadow: 4px 4px 0 var(--avengers-red);
+  border-color: var(--avengers-border);
+  color: #ff7b7b;
+}
+
+.schedule-item.faction-doom .schedule-time-badge {
+  border-color: var(--doom-border);
+  color: var(--doom-green);
 }
 
 .faction-tag {
   display: inline-block;
   padding: 0.18rem 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 900;
-  border: 2px solid var(--ink);
+  font-size: 0.74rem;
+  font-weight: 800;
+  border-radius: 999px;
   margin-bottom: 0.45rem;
+  letter-spacing: 0.04em;
 }
 
 .tag-avengers {
-  background: var(--avengers-red);
-  color: #fff;
+  background: rgba(168, 36, 43, 0.25);
+  color: #ff7b7b;
+  border: 1px solid var(--avengers-border);
 }
 
 .tag-doom {
-  background: var(--doom-green);
-  color: var(--ink);
+  background: rgba(59, 122, 54, 0.25);
+  color: var(--doom-green);
+  border: 1px solid var(--doom-border);
 }
 
 .tag-both {
-  background: var(--stark-gold);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e4e8f0;
+  border: 1px solid var(--border-strong);
 }
 
 .schedule-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #444;
-  margin-top: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.45rem;
 }
 
 /* ==========================================================================
-   ACTIVITIES & CHALLENGES GRID
+   ACTIVITIES & CHALLENGES
    ========================================================================== */
 .activities-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 1.35rem;
 }
 
 .activity-card {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  transition: transform 0.15s ease;
+  gap: 0.7rem;
+  transition: transform 0.18s ease, border-color 0.18s ease;
 }
 
 .activity-card:hover {
@@ -875,24 +1265,26 @@ textarea {
 }
 
 .activity-icon {
-  width: 54px;
-  height: 54px;
-  background: var(--stark-gold);
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.7rem;
+  font-size: 1.5rem;
 }
 
 .activity-highlight {
   margin-top: auto;
-  background: var(--paper-alt);
-  border: 2px dashed var(--ink);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
   padding: 0.45rem 0.75rem;
-  font-weight: 800;
-  font-size: 0.86rem;
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: #e4e8f0;
 }
 
 /* ==========================================================================
@@ -900,8 +1292,8 @@ textarea {
    ========================================================================== */
 .info-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1.2rem;
 }
 
 .info-box {
@@ -909,19 +1301,21 @@ textarea {
 }
 
 .info-icon {
-  font-size: 2rem;
-  margin-bottom: 0.4rem;
+  font-size: 1.85rem;
+  margin-bottom: 0.45rem;
 }
 
 .info-box h3 {
   margin: 0 0 0.35rem;
-  font-size: 1.1rem;
-  font-weight: 900;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
 }
 
 .info-box p {
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -929,27 +1323,28 @@ textarea {
    ========================================================================== */
 .faq-list {
   display: grid;
-  gap: 1rem;
-  max-width: 860px;
+  gap: 0.9rem;
+  max-width: 820px;
   margin-inline: auto;
 }
 
 .faq-item {
-  background: var(--paper);
-  color: var(--ink);
-  border: var(--border-w) solid var(--ink);
-  box-shadow: var(--shadow-comic-sm);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
 .faq-question {
   width: 100%;
   background: transparent;
   border: none;
-  padding: 1.1rem 1.3rem;
+  padding: 1.05rem 1.25rem;
   text-align: right;
-  font-weight: 900;
-  font-size: 1.05rem;
-  color: var(--ink);
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -958,41 +1353,59 @@ textarea {
 }
 
 .faq-toggle {
-  width: 30px;
-  height: 30px;
-  background: var(--stark-gold);
-  border: 2px solid var(--ink);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
+  font-weight: 800;
   flex-shrink: 0;
+  transition: transform 0.25s ease, background 0.2s ease;
+}
+
+.faq-item.open .faq-toggle {
+  transform: rotate(180deg);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.faq-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.open .faq-answer-wrap {
+  grid-template-rows: 1fr;
 }
 
 .faq-answer {
-  display: none;
-  padding: 0 1.3rem 1.2rem;
-  border-top: 2px dashed rgba(10, 10, 13, 0.25);
-  padding-top: 0.85rem;
+  overflow: hidden;
+  padding: 0 1.25rem;
+  color: var(--text-muted);
   font-weight: 600;
+  transition: padding 0.3s ease;
 }
 
 .faq-item.open .faq-answer {
-  display: block;
+  padding: 0.85rem 1.25rem 1.15rem;
+  border-top: 1px solid var(--border-subtle);
 }
 
 /* ==========================================================================
-   REGISTRATION FORM SECTION
+   REGISTRATION FORM
    ========================================================================== */
 .register-wrapper {
-  max-width: 780px;
+  max-width: 760px;
   margin-inline: auto;
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.1rem;
+  gap: 1rem;
 }
 
 .form-group {
@@ -1006,8 +1419,9 @@ textarea {
 }
 
 .form-label {
-  font-weight: 800;
-  font-size: 0.92rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #d6dbe6;
 }
 
 .comic-input,
@@ -1015,20 +1429,26 @@ textarea {
 .comic-textarea {
   width: 100%;
   padding: 0.72rem 0.95rem;
-  border: var(--border-w-sm) solid var(--ink);
-  background: #fff;
-  color: var(--ink);
-  font-size: 0.98rem;
-  font-weight: 700;
-  box-shadow: 3px 3px 0 var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #0a0c10;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.comic-input::placeholder,
+.comic-textarea::placeholder {
+  color: var(--text-dim);
 }
 
 .comic-input:focus,
 .comic-select:focus,
 .comic-textarea:focus {
   outline: none;
-  background: #fffdf0;
-  box-shadow: 4px 4px 0 var(--doom-green);
+  border-color: var(--doom-green);
+  box-shadow: 0 0 0 3px rgba(70, 201, 84, 0.18);
 }
 
 .faction-selector {
@@ -1049,36 +1469,37 @@ textarea {
 }
 
 .faction-option-card {
-  border: var(--border-w) solid var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
   padding: 1rem;
   text-align: center;
-  background: var(--paper-alt);
-  box-shadow: 4px 4px 0 var(--ink);
-  transition: transform 0.12s ease, background 0.15s ease;
+  background: #0a0c10;
+  color: var(--text-muted);
+  transition: all 0.18s ease;
 }
 
 .faction-option input:checked + .faction-option-card.opt-avengers {
-  background: var(--avengers-red);
+  background: var(--avengers-surface);
+  border-color: var(--avengers-red);
   color: #fff;
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: var(--avengers-glow);
 }
 
 .faction-option input:checked + .faction-option-card.opt-doom {
-  background: var(--doom-green);
-  color: var(--ink);
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--ink);
+  background: var(--doom-surface);
+  border-color: var(--doom-green);
+  color: #fff;
+  box-shadow: var(--doom-glow);
 }
 
 .reg-success-card {
   display: none;
-  margin-top: 1.5rem;
-  background: var(--doom-green);
-  color: var(--ink);
-  border: var(--border-w) solid var(--ink);
-  box-shadow: var(--shadow-comic);
-  padding: 1.4rem;
+  margin-top: 1.4rem;
+  background: var(--doom-surface);
+  color: #fff;
+  border: 1px solid var(--doom-green);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
   text-align: center;
 }
 
@@ -1090,10 +1511,10 @@ textarea {
    FOOTER
    ========================================================================== */
 .site-footer {
-  background: var(--ink);
-  color: var(--paper);
-  border-top: 6px solid var(--doom-green);
-  padding: 2.8rem 0 2rem;
+  background: #040507;
+  color: var(--text-main);
+  border-top: 1px solid var(--border-subtle);
+  padding: 2.6rem 0 2rem;
 }
 
 .footer-grid {
@@ -1101,13 +1522,13 @@ textarea {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.4rem;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.8rem;
   align-items: center;
 }
 
@@ -1119,12 +1540,13 @@ textarea {
   bottom: 1.5rem;
   left: 1.5rem;
   z-index: 999;
-  background: var(--stark-gold);
-  color: var(--ink);
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: var(--shadow-comic);
-  padding: 0.85rem 1.35rem;
-  font-weight: 900;
+  background: #171b24;
+  color: #fff;
+  border: 1px solid var(--doom-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+  padding: 0.85rem 1.3rem;
+  font-weight: 800;
   transform: translateY(120px);
   opacity: 0;
   transition: transform 0.25s ease, opacity 0.25s ease;
@@ -1137,7 +1559,7 @@ textarea {
 }
 
 /* ==========================================================================
-   ADMIN PANEL STYLES
+   ADMIN PANEL (DARK CINEMATIC)
    ========================================================================== */
 .admin-body {
   min-height: 100vh;
@@ -1152,22 +1574,22 @@ textarea {
 }
 
 .admin-login-box {
-  width: min(460px, 100%);
+  width: min(440px, 100%);
 }
 
 .admin-shell {
   display: grid;
-  grid-template-columns: 270px 1fr;
+  grid-template-columns: 265px 1fr;
   min-height: 100vh;
 }
 
 .admin-sidebar {
-  background: var(--ink);
-  border-left: 5px solid var(--doom-green);
-  padding: 1.5rem 1rem;
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border-subtle);
+  padding: 1.4rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.9rem;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -1177,34 +1599,34 @@ textarea {
 .admin-nav-btn {
   width: 100%;
   text-align: right;
-  background: var(--panel-dark);
-  color: var(--paper);
-  border: 3px solid #2b3242;
-  padding: 0.72rem 1rem;
-  font-weight: 800;
-  font-size: 0.94rem;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.68rem 0.95rem;
+  font-weight: 700;
+  font-size: 0.92rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  transition: all 0.14s ease;
+  transition: all 0.15s ease;
 }
 
 .admin-nav-btn:hover {
-  border-color: var(--stark-gold);
-  color: var(--stark-gold);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
 }
 
 .admin-nav-btn.active {
-  background: var(--stark-gold);
-  color: var(--ink);
-  border-color: var(--ink);
-  box-shadow: 4px 4px 0 var(--doom-green);
+  background: linear-gradient(90deg, rgba(59, 122, 54, 0.28), rgba(168, 36, 43, 0.25));
+  color: #fff;
+  border-color: var(--border-strong);
 }
 
 .admin-main {
   padding: 2rem 2rem 5rem;
-  max-width: 1200px;
+  max-width: 1180px;
   width: 100%;
   min-width: 0;
 }
@@ -1223,43 +1645,45 @@ textarea {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.7rem;
   padding-bottom: 1rem;
-  border-bottom: 4px solid var(--doom-green);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 1.1rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.8rem;
 }
 
 .stat-card {
-  background: var(--paper);
-  color: var(--ink);
-  border: var(--border-w) solid var(--ink);
-  box-shadow: var(--shadow-comic-sm);
-  padding: 1.2rem;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
 }
 
 .stat-card-num {
-  font-family: var(--font-comic-en);
-  font-size: 2.3rem;
-  line-height: 1;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-top: 0.25rem;
 }
 
 .admin-list {
   display: grid;
-  gap: 1rem;
+  gap: 0.9rem;
   margin-top: 1.25rem;
 }
 
 .admin-item-row {
-  background: var(--paper);
-  color: var(--ink);
-  border: var(--border-w-sm) solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   padding: 1rem 1.2rem;
   display: flex;
   flex-wrap: wrap;
@@ -1279,10 +1703,10 @@ textarea {
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border: var(--border-w) solid var(--ink);
-  box-shadow: var(--shadow-comic-sm);
-  background: var(--paper);
-  color: var(--ink);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-main);
 }
 
 .admin-table {
@@ -1294,15 +1718,336 @@ textarea {
 .admin-table th,
 .admin-table td {
   padding: 0.78rem 0.9rem;
-  border-bottom: 2px solid rgba(10, 10, 13, 0.2);
+  border-bottom: 1px solid var(--border-subtle);
   text-align: right;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .admin-table th {
-  background: var(--ink);
-  color: var(--stark-gold);
+  background: #0a0c10;
+  color: var(--text-muted);
+  font-weight: 800;
+  font-size: 0.86rem;
+}
+
+/* ==========================================================================
+   PASSPORT, LEADERBOARD, PLAYER GATE MODAL & ADMIN POINTS
+   ========================================================================== */
+.player-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0.36rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease;
+}
+
+.player-nav-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.player-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-doom {
+  background: var(--doom-green);
+  box-shadow: 0 0 8px var(--doom-green);
+}
+
+.dot-avengers {
+  background: var(--avengers-red);
+  box-shadow: 0 0 8px var(--avengers-red);
+}
+
+/* Mandatory Player Gate Modal */
+.gate-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(4, 5, 8, 0.86);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.gate-modal.open {
+  display: flex;
+  animation: heroFadeUp 0.28s ease both;
+}
+
+.gate-modal-card {
+  width: min(470px, 100%);
+  background: #0d1017;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.8);
+}
+
+.gate-booth-notice {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(59, 122, 54, 0.22);
+  border: 1px solid var(--doom-border);
+  color: var(--doom-green);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* Event Passport */
+.passport-header-card {
+  margin-bottom: 1.5rem;
+}
+
+.passport-player-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.passport-stats-pills {
+  display: flex;
+  gap: 0.85rem;
+}
+
+.passport-stat-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  min-width: 105px;
+}
+
+.passport-stat-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
   font-weight: 900;
+  line-height: 1.15;
+}
+
+.passport-stat-lbl {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.passport-progress-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1.15rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.passport-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--doom-btn), var(--doom-green));
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.manual-booth-form {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.passport-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 1.2rem;
+}
+
+.passport-booth-card {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.passport-booth-card.locked {
+  opacity: 0.72;
+}
+
+.passport-booth-card.visited-doom {
+  border-color: var(--doom-green);
+  background: linear-gradient(180deg, rgba(15, 35, 19, 0.72) 0%, var(--bg-card) 100%);
+  box-shadow: var(--doom-glow);
+}
+
+.passport-booth-card.visited-avengers {
+  border-color: var(--avengers-red);
+  background: linear-gradient(180deg, rgba(36, 12, 15, 0.72) 0%, var(--bg-card) 100%);
+  box-shadow: var(--avengers-glow);
+}
+
+.passport-booth-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.booth-points-pill {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.18rem 0.65rem;
+}
+
+.passport-booth-footer {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stamp-status {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-dim);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+}
+
+.stamp-status.is-stamped {
+  background: rgba(70, 201, 84, 0.18);
+  color: var(--doom-green);
+  border-color: var(--doom-border);
+}
+
+/* Live Leaderboard */
+.team-points-bar {
+  margin-bottom: 1.5rem;
+}
+
+.podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.podium-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.podium-first {
+  border-color: rgba(229, 184, 75, 0.55);
+  background: linear-gradient(180deg, rgba(229, 184, 75, 0.14) 0%, var(--bg-card) 100%);
+}
+
+.podium-second {
+  border-color: rgba(182, 192, 204, 0.4);
+}
+
+.podium-third {
+  border-color: rgba(198, 128, 82, 0.4);
+}
+
+.podium-rank {
+  font-size: 1.4rem;
+  color: var(--stark-gold);
+}
+
+.podium-second .podium-rank {
+  color: #cfd8e3;
+}
+
+.podium-third .podium-rank {
+  color: #d4946a;
+}
+
+.passport-player-info > div,
+.admin-item-row > div {
+  min-width: 0;
+  word-break: break-word;
+}
+
+.podium-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-top: 0.2rem;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.podium-pts {
+  font-size: 1.45rem;
+  margin-top: 0.35rem;
+  color: #fff;
+}
+
+.podium-pts span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.leaderboard-controls {
+  max-width: 420px;
+  margin-bottom: 1rem;
+}
+
+.lb-row-me {
+  background: rgba(70, 201, 84, 0.1);
+}
+
+.me-badge {
+  display: inline-block;
+  margin-inline-start: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--doom-btn);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* Admin Points Row */
+.points-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.custom-pts-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.custom-pts-input {
+  width: 78px !important;
+  padding: 0.42rem 0.55rem !important;
+  font-size: 0.84rem !important;
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -1315,11 +2060,12 @@ textarea {
     top: 100%;
     right: 0;
     left: 0;
-    background: var(--ink);
-    border-bottom: 4px solid var(--doom-green);
+    background: rgba(9, 11, 15, 0.98);
+    border-bottom: 1px solid var(--border-strong);
     flex-direction: column;
     padding: 1rem;
     z-index: 60;
+    gap: 0.4rem;
   }
 
   .nav-links.open {
@@ -1332,16 +2078,16 @@ textarea {
 }
 
 @media (max-width: 960px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
   .factions-clash-grid {
     grid-template-columns: 1fr;
   }
 
   .vs-medallion {
     margin-inline: auto;
+  }
+
+  .hero-widgets-row {
+    grid-template-columns: 1fr;
   }
 
   .admin-shell {
@@ -1352,7 +2098,7 @@ textarea {
     position: static;
     height: auto;
     border-left: none;
-    border-bottom: 5px solid var(--doom-green);
+    border-bottom: 1px solid var(--border-subtle);
     padding: 1rem;
   }
 
@@ -1367,7 +2113,7 @@ textarea {
     flex: 1 1 auto;
     justify-content: center;
     padding: 0.5rem 0.75rem;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
   }
 }
 
@@ -1379,7 +2125,6 @@ textarea {
   .mobile-only-nav-item {
     display: block;
     width: 100%;
-    text-align: center;
   }
 
   .nav-links li {
@@ -1391,13 +2136,31 @@ textarea {
     justify-content: center;
   }
 
-  .brand-badge {
-    font-size: 1.15rem;
-    padding: 0.18rem 0.5rem;
+  .hero-choice-shell {
+    padding: 1.4rem 1rem 1.5rem;
+    border-radius: 20px;
   }
 
-  .highlights-strip {
+  .side-cards-grid {
+    gap: 0.75rem;
+  }
+
+  .side-poster-body {
+    padding: 0.85rem 0.65rem 1rem;
+  }
+
+  .highlights-strip,
+  .podium-grid {
     grid-template-columns: 1fr;
+  }
+
+  .manual-booth-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #adminAddPlayerForm .form-grid {
+    grid-template-columns: 1fr !important;
   }
 
   .schedule-item {
@@ -1409,11 +2172,45 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .hero-overlay {
-    padding: 1.4rem 1rem;
-  }
-
   .admin-main {
     padding: 1.1rem 1rem 5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-inner {
+    gap: 0.5rem;
+    padding: 0.7rem 0;
+  }
+
+  .brand-logo {
+    gap: 0.45rem;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .brand-badge {
+    font-size: 0.82rem;
+    padding: 0.2rem 0.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .brand-logo strong {
+    font-size: 0.8rem !important;
+  }
+
+  .brand-sub {
+    font-size: 0.66rem;
+  }
+
+  .mobile-menu-btn {
+    padding: 0.36rem 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .announcement-bar {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    padding: 0.45rem 0.75rem;
   }
 }

@@ -6,7 +6,7 @@
   <title>لوحة تحكم الإدارة — DOOMSDAY | مبادرون × ترياق</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/comic.css" />
 </head>
 <body class="admin-body">
@@ -17,7 +17,7 @@
       <div style="text-align:center; margin-bottom:1.25rem;">
         <span class="issue-box comic-en" style="display:inline-block; margin-bottom:0.75rem;">ADMIN HQ • DOOMSDAY</span>
         <h1 style="margin:0; font-size:1.7rem; font-weight:900;">لوحة تحكم إدارة الفعالية</h1>
-        <p style="margin:0.3rem 0 0; font-weight:700; color:#444;">فريق مبادرون × فريق ترياق</p>
+        <p style="margin:0.3rem 0 0; font-weight:700; color:var(--text-muted);">فريق مبادرون × فريق ترياق</p>
       </div>
 
       <form id="adminLoginForm">
@@ -53,16 +53,14 @@
       </div>
 
       <nav style="display:flex; flex-direction:column; gap:0.5rem;">
-        <button type="button" class="admin-nav-btn active" data-tab="tab-overview">📊 نظرة عامة</button>
-        <button type="button" class="admin-nav-btn" data-tab="tab-general">⚙️ الإعدادات والهيرو</button>
-        <button type="button" class="admin-nav-btn" data-tab="tab-story">📖 قصة الفعالية</button>
-        <button type="button" class="admin-nav-btn" data-tab="tab-organizers">🛡️ الفرق المنظمة</button>
-        <button type="button" class="admin-nav-btn" data-tab="tab-schedule">📅 جدول الفعالية</button>
-        <button type="button" class="admin-nav-btn" data-tab="tab-activities">⚔️ التحديات والفقرات</button>
-        <button type="button" class="admin-nav-btn" data-tab="tab-faqs">❓ الأسئلة الشائعة</button>
-        <button type="button" class="admin-nav-btn" data-tab="tab-registrations">🎟️ المسجلين</button>
-        <button type="button" class="admin-nav-btn" data-tab="tab-admins">👥 إدارة الأدمنية</button>
-        <button type="button" class="admin-nav-btn" data-tab="tab-backup">🔐 الأمان والنسخ الاحتياطي</button>
+        <button type="button" class="admin-nav-btn active" data-tab="tab-overview">نظرة عامة</button>
+        <button type="button" class="admin-nav-btn" data-tab="tab-points" style="border-color: var(--doom-border); color: var(--doom-green); font-weight:800;">+ إضافة نقاط (المتصدرين)</button>
+        <button type="button" class="admin-nav-btn" data-tab="tab-booths">البوثات والباركود (QR)</button>
+        <button type="button" class="admin-nav-btn" data-tab="tab-general">الإعدادات والهيرو</button>
+        <button type="button" class="admin-nav-btn" data-tab="tab-organizers">الفرق المنظمة</button>
+        <button type="button" class="admin-nav-btn" data-tab="tab-faqs">الأسئلة الشائعة</button>
+        <button type="button" class="admin-nav-btn" data-tab="tab-admins">إدارة الأدمنية</button>
+        <button type="button" class="admin-nav-btn" data-tab="tab-backup">الأمان و Supabase</button>
       </nav>
 
       <div style="margin-top:auto; display:flex; flex-direction:column; gap:0.55rem; padding-top:1rem; border-top:3px solid #2b3242;">
@@ -93,16 +91,12 @@
             <div id="statAvengersReg" class="stat-card-num" style="color:var(--avengers-red);">0</div>
           </div>
           <div class="stat-card panel-doom">
-            <div style="font-weight:800; font-size:0.9rem;">⚡ TEAM DOCTOR DOOM</div>
-            <div id="statDoomReg" class="stat-card-num" style="color:var(--doom-green-dark);">0</div>
+            <div style="font-weight:800; font-size:0.9rem;">TEAM DOCTOR DOOM</div>
+            <div id="statDoomReg" class="stat-card-num" style="color:var(--doom-green);">0</div>
           </div>
           <div class="stat-card">
-            <div style="font-weight:800; font-size:0.9rem;">فقرات الجدول</div>
-            <div id="statScheduleCount" class="stat-card-num">0</div>
-          </div>
-          <div class="stat-card">
-            <div style="font-weight:800; font-size:0.9rem;">التحديات والأركان</div>
-            <div id="statActivitiesCount" class="stat-card-num">0</div>
+            <div style="font-weight:800; font-size:0.9rem;">بوثات الألعاب</div>
+            <div id="statBoothsCount" class="stat-card-num">0</div>
           </div>
         </div>
 
@@ -110,12 +104,140 @@
           <h2 style="margin:0 0 0.6rem; font-size:1.3rem; font-weight:900;">⚡ إجراءات سريعة</h2>
           <p style="margin:0 0 1rem; font-weight:700;">جميع التعديلات تُحفظ فوراً وتظهر تلقائياً في الموقع الرئيسي بدون الحاجة لإعادة تشغيل!</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-            <button type="button" class="btn-comic btn-red btn-sm" data-jump-tab="tab-general">⚙️ تعديل بيانات الهيرو والتاريخ</button>
-            <button type="button" class="btn-comic btn-green btn-sm" data-jump-tab="tab-schedule">➕ إضافة فقرة للجدول</button>
-            <button type="button" class="btn-comic btn-gold btn-sm" data-jump-tab="tab-activities">⚔️ إضافة تحدي جديد</button>
-            <button type="button" class="btn-comic btn-paper btn-sm" data-jump-tab="tab-registrations">🎟️ استعراض المسجلين</button>
+            <button type="button" class="btn-comic btn-green btn-sm" data-jump-tab="tab-points">+ إضافة نقاط للاعبين</button>
+            <button type="button" class="btn-comic btn-red btn-sm" data-jump-tab="tab-booths">البوثات وتوليد باركود QR</button>
+            <button type="button" class="btn-comic btn-gold btn-sm" data-jump-tab="tab-general">تعديل بيانات الهيرو والتاريخ</button>
+            <button type="button" class="btn-comic btn-paper btn-sm" data-jump-tab="tab-admins">إدارة الأدمنية</button>
           </div>
         </div>
+      </section>
+
+      <!-- TAB: ADD POINTS & LEADERBOARD -->
+      <section id="tab-points" class="admin-tab">
+        <div class="admin-topbar">
+          <div>
+            <h1 style="margin:0; font-size:1.75rem; font-weight:900;">إضافة نقاط — إدارة لوحة المتصدرين</h1>
+            <p style="margin:0.25rem 0 0; color:var(--text-muted); font-weight:600; font-size:0.9rem;">ابحث عن أي مشارك وأضف أو عدّل نقاطه فوراً لتنعكس مباشرة على لوحة المتصدرين</p>
+          </div>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <button type="button" id="refreshPointsBtn" class="btn-comic btn-paper btn-sm">تحديث القائمة</button>
+            <button type="button" id="exportPlayersCsvBtn" class="btn-comic btn-gold btn-sm">تصدير Excel (CSV)</button>
+          </div>
+        </div>
+
+        <form id="adminAddPlayerForm" class="comic-panel panel-gold" style="margin-bottom:1.25rem;">
+          <h3 style="margin:0 0 0.85rem; font-weight:800; font-size:1.05rem;">إضافة مشارك جديد يدوياً</h3>
+          <div class="form-grid" style="grid-template-columns: 2fr 1fr 1fr auto; align-items:end;">
+            <div class="form-group">
+              <label class="form-label" for="newPlayerName">اسم المشارك *</label>
+              <input id="newPlayerName" class="comic-input" type="text" required placeholder="الاسم العادي أو الثنائي" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPlayerFaction">الفصيل</label>
+              <select id="newPlayerFaction" class="comic-select">
+                <option value="doom">TEAM DOOM</option>
+                <option value="avengers">TEAM AVENGERS</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPlayerInitPts">نقاط مبدئية</label>
+              <input id="newPlayerInitPts" class="comic-input" type="number" value="0" min="0" dir="ltr" />
+            </div>
+            <button type="submit" class="btn-comic btn-green btn-sm" style="height:44px;">إضافة</button>
+          </div>
+        </form>
+
+        <div class="comic-panel" style="margin-bottom:1.25rem;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="pointsSearchInput">بحث عن مشارك بالاسم</label>
+              <input id="pointsSearchInput" class="comic-input" type="text" placeholder="اكتب اسم المشارك للبحث السريع..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pointsFactionFilter">تصفية حسب الفصيل</label>
+              <select id="pointsFactionFilter" class="comic-select">
+                <option value="all">الكل</option>
+                <option value="avengers">TEAM AVENGERS</option>
+                <option value="doom">TEAM DOCTOR DOOM</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminPointsList" class="admin-list"></div>
+      </section>
+
+      <!-- TAB: BOOTHS & PASSPORT QR GENERATOR -->
+      <section id="tab-booths" class="admin-tab">
+        <div class="admin-topbar">
+          <div>
+            <h1 style="margin:0; font-size:1.75rem; font-weight:900;">البوثات والألعاب — توليد باركود QR</h1>
+            <p style="margin:0.25rem 0 0; color:var(--text-muted); font-weight:600; font-size:0.9rem;">تحكم في بوثات الألعاب وأنشئ باركود QR جاهز للطباعة لكل بوث</p>
+          </div>
+        </div>
+
+        <div class="comic-panel" style="margin-bottom:1.25rem;">
+          <div class="form-group">
+            <label class="form-label" for="qrBaseUrlInput">رابط الموقع الأساسي للباركود (يُملأ تلقائياً — أو ضع رابط GitHub Pages هنا)</label>
+            <input id="qrBaseUrlInput" class="comic-input" type="url" dir="ltr" placeholder="https://username.github.io/doomsday/index.html" />
+          </div>
+        </div>
+
+        <form id="boothForm" class="comic-panel panel-doom">
+          <input type="hidden" id="boothEditId" />
+          <h3 id="boothFormHeading" style="margin:0 0 1rem; font-weight:900;">إضافة بوث / لعبة جديدة</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="boothName">اسم البوث أو اللعبة *</label>
+              <input id="boothName" class="comic-input" type="text" required placeholder="مثال: مختبر دكتور دووم" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="boothCode">كود البوث الفريد (إنجليزي بدون مسافات) *</label>
+              <input id="boothCode" class="comic-input" type="text" required dir="ltr" placeholder="مثال: DOOM-LAB" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="boothPoints">النقاط عند المسح *</label>
+              <input id="boothPoints" class="comic-input" type="number" required min="0" value="50" dir="ltr" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="boothFaction">الفصيل</label>
+              <select id="boothFaction" class="comic-select">
+                <option value="doom">TEAM DOCTOR DOOM</option>
+                <option value="avengers">TEAM AVENGERS</option>
+                <option value="both">مشترك للجميع</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="boothLocation">الموقع داخل القاعة</label>
+              <input id="boothLocation" class="comic-input" type="text" placeholder="مثال: المنطقة الخضراء A" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="boothDesc">وصف مختصر للعبة</label>
+              <textarea id="boothDesc" class="comic-textarea" rows="2" placeholder="وصف سريع للتحدي داخل هذا البوث..."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:1rem; display:flex; gap:0.65rem;">
+            <button type="submit" class="btn-comic btn-green">حفظ البوث</button>
+            <button type="button" id="boothCancelBtn" class="btn-comic btn-paper btn-sm" style="display:none;">إلغاء التعديل</button>
+          </div>
+        </form>
+
+        <!-- QR Code Preview Drawer -->
+        <div id="qrPreviewCard" class="comic-panel panel-gold" style="display:none; margin-top:1.25rem; text-align:center;">
+          <h3 id="qrPreviewTitle" style="margin:0 0 0.25rem; font-weight:900;"></h3>
+          <p id="qrPreviewCode" class="comic-en" style="margin:0 0 1rem; color:var(--doom-green); font-size:0.9rem;"></p>
+          <div id="qrCanvasHost" style="display:inline-block; background:#fff; padding:16px; border-radius:14px; margin-bottom:1rem;"></div>
+          <div style="margin-bottom:1rem;">
+            <input id="qrPreviewUrl" class="comic-input" type="text" readonly dir="ltr" style="text-align:center; font-size:0.84rem;" />
+          </div>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" id="downloadQrPngBtn" class="btn-comic btn-green btn-sm">تحميل الباركود PNG للطباعة</button>
+            <button type="button" id="copyQrUrlBtn" class="btn-comic btn-gold btn-sm">نسخ رابط المسح</button>
+            <button type="button" id="closeQrPreviewBtn" class="btn-comic btn-paper btn-sm">إغلاق</button>
+          </div>
+        </div>
+
+        <div id="adminBoothsList" class="admin-list"></div>
       </section>
 
       <!-- TAB: GENERAL & HERO -->
@@ -484,48 +606,6 @@
         <div id="adminFaqList" class="admin-list"></div>
       </section>
 
-      <!-- TAB: REGISTRATIONS -->
-      <section id="tab-registrations" class="admin-tab">
-        <div class="admin-topbar">
-          <h1 style="margin:0; font-size:1.75rem; font-weight:900;">🎟️ إدارة المسجلين في الفعالية</h1>
-          <button type="button" id="exportCsvBtn" class="btn-comic btn-gold btn-sm">📥 تصدير Excel (CSV)</button>
-        </div>
-
-        <div class="comic-panel" style="margin-bottom:1.25rem;">
-          <div class="form-grid">
-            <div class="form-group">
-              <label class="form-label" for="regSearchInput">بحث بالاسم أو الجوال أو البريد</label>
-              <input id="regSearchInput" class="comic-input" type="text" placeholder="ابحث هنا..." />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="regFactionFilter">تصفية حسب الفصيل</label>
-              <select id="regFactionFilter" class="comic-select">
-                <option value="all">الكل</option>
-                <option value="avengers">🛡️ TEAM AVENGERS</option>
-                <option value="doom">⚡ TEAM DOCTOR DOOM</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>الاسم</th>
-                <th>الفصيل</th>
-                <th>الجوال</th>
-                <th>البريد الإلكتروني</th>
-                <th>ملاحظات</th>
-                <th>تاريخ التسجيل</th>
-                <th>إجراء</th>
-              </tr>
-            </thead>
-            <tbody id="adminRegTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-
       <!-- TAB: ADMINS -->
       <section id="tab-admins" class="admin-tab">
         <div class="admin-topbar">
@@ -549,9 +629,10 @@
               <input id="admPassword" class="comic-input" type="text" required minlength="4" dir="ltr" placeholder="4 أحرف على الأقل" />
             </div>
             <div class="form-group">
-              <label class="form-label" for="admRole">الدور / الفريق</label>
+              <label class="form-label" for="admRole">الدور / الصلاحية</label>
               <select id="admRole" class="comic-select">
                 <option value="مدير عام — صلاحية كاملة">مدير عام — صلاحية كاملة</option>
+                <option value="مسجل نقاط">مسجل نقاط (إضافة النقاط فقط)</option>
                 <option value="أدمن — فريق مبادرون">أدمن — فريق مبادرون</option>
                 <option value="أدمن — فريق ترياق">أدمن — فريق ترياق</option>
                 <option value="منظم الفعالية">منظم الفعالية</option>
@@ -576,7 +657,7 @@
         <div class="form-grid">
           <form id="supabaseConfigForm" class="comic-panel panel-doom full" style="grid-column: 1 / -1;">
             <h3 style="margin:0 0 0.5rem; font-weight:900;">☁️ ربط قاعدة بيانات Supabase (للعمل أونلاين على GitHub Pages)</h3>
-            <p style="margin:0 0 1rem; font-weight:700; font-size:0.9rem; color:#333;">
+            <p style="margin:0 0 1rem; font-weight:700; font-size:0.9rem; color:var(--text-muted);">
               لربط الموقع بقاعدة بيانات حقيقية مشتركة بين كل الأجهزة، نفّذ ملف <code>supabase/schema.sql</code> في مشروعك على Supabase ثم أدخل بيانات الربط هنا أو في ملف <code>js/supabase-config.js</code> قبل الرفع على GitHub.
             </p>
             <div class="form-grid">
@@ -635,6 +716,7 @@
   <div id="comicToast" class="comic-toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="js/supabase-config.js"></script>
   <script src="js/store.js"></script>
   <script src="js/admin.js"></script>

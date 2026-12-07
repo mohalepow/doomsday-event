@@ -8,6 +8,9 @@
 
   const STORAGE_KEY = 'doomsday_event_data_v2';
   const REGISTRATIONS_KEY = 'doomsday_event_registrations_v1';
+  const PLAYERS_KEY = 'doomsday_players_v1';
+  const CURRENT_PLAYER_KEY = 'doomsday_current_player_id_v1';
+  const RENAME_LOCKS_KEY = 'doomsday_player_renames_v1';
   const SUPABASE_OVERRIDE_KEY = 'doomsday_supabase_override_v1';
   const CONFIG_ROW_ID = 'main';
 
@@ -210,6 +213,45 @@
         password: 'doomsday2026',
         role: 'مدير عام — صلاحية كاملة'
       }
+    ],
+
+    booths: [
+      {
+        id: 'booth-1',
+        code: 'DOOM-LAB',
+        name: 'مختبر دكتور دووم',
+        location: 'المنطقة الخضراء A',
+        faction: 'doom',
+        points: 50,
+        description: 'تحدي فك الشيفرات والألغاز التكتيكية داخل مختبر لاتفيريا.'
+      },
+      {
+        id: 'booth-2',
+        code: 'STARK-ARENA',
+        name: 'ساحة ستارك للتحدي',
+        location: 'المنطقة الحمراء B',
+        faction: 'avengers',
+        points: 50,
+        description: 'اختبار سرعة البديهة والتعاون الجماعي لجمع نقاط فريق الأبطال.'
+      },
+      {
+        id: 'booth-3',
+        code: 'MULTIVERSE-VR',
+        name: 'بوابة الأكوان المتعددة',
+        location: 'الساحة الوسطى',
+        faction: 'both',
+        points: 75,
+        description: 'تجربة لعبة تفاعلية سريعة تمنحك نقاطاً إضافية في لوحة المتصدرين.'
+      },
+      {
+        id: 'booth-4',
+        code: 'SHIELD-OPS',
+        name: 'غرفة عمليات الأبطال',
+        location: 'الجناح الشرقي',
+        faction: 'avengers',
+        points: 60,
+        description: 'مهمة سرية لتعزيز رصيدك وإكمال ختم جواز الفعالية.'
+      }
     ]
   };
 
@@ -260,6 +302,7 @@
     if (Array.isArray(saved.activities)) result.activities = saved.activities;
     if (Array.isArray(saved.faqs)) result.faqs = saved.faqs;
     if (Array.isArray(saved.admins) && saved.admins.length > 0) result.admins = saved.admins;
+    if (Array.isArray(saved.booths)) result.booths = saved.booths;
     return result;
   }
 
@@ -385,6 +428,37 @@
           createdAt: r.created_at
         }));
         localStorage.setItem(REGISTRATIONS_KEY, JSON.stringify(mapped));
+      }
+
+      // 3) Fetch players (gracefully skip if players table not created yet)
+      try {
+        const { data: playerRows, error: plrErr } = await supabaseClient
+          .from('players')
+          .select('id, name, faction, points, visited_booths, created_at, updated_at')
+          .order('points', { ascending: false });
+
+        if (!plrErr && Array.isArray(playerRows)) {
+          const mappedPlayers = playerRows.map((p) => {
+            const rawBooths = Array.isArray(p.visited_booths) ? p.visited_booths : [];
+            const metaEntry = rawBooths.find((x) => x && x.__meta === true);
+            const cleanBooths = rawBooths.filter((x) => !x || x.__meta !== true);
+            const renamedInCloud = Boolean(metaEntry && metaEntry.renamed);
+            if (renamedInCloud) markNameChangeUsed(p.id);
+            return {
+              id: p.id,
+              name: p.name,
+              faction: p.faction === 'doom' ? 'doom' : 'avengers',
+              points: Number(p.points) || 0,
+              visitedBooths: cleanBooths,
+              nameChangesCount: renamedInCloud ? 1 : 0,
+              createdAt: p.created_at,
+              updatedAt: p.updated_at
+            };
+          });
+          localStorage.setItem(PLAYERS_KEY, JSON.stringify(mappedPlayers));
+        }
+      } catch (plrSyncErr) {
+        // Table may not exist yet; local fallback stays active
       }
 
       lastCloudError = null;
@@ -518,6 +592,338 @@
     return list;
   }
 
+  /* ================= PLAYERS, LEADERBOARD & PASSPORT ================= */
+  function getPlayers() {
+    try {
+      const raw = localStorage.getItem(PLAYERS_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.sort((a, b) => {
+        const diff = (Number(b.points) || 0) - (Number(a.points) || 0);
+        if (diff !== 0) return diff;
+        return (b.visitedBooths?.length || 0) - (a.visitedBooths?.length || 0);
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function savePlayers(list) {
+    try {
+      localStorage.setItem(PLAYERS_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function serializeBoothsForCloud(player) {
+    const clean = (Array.isArray(player.visitedBooths) ? player.visitedBooths : []).filter(
+      (x) => x && x.__meta !== true
+    );
+    if (Number(player.nameChangesCount || 0) >= 1 || hasUsedNameChange(player.id)) {
+      clean.push({ __meta: true, renamed: true });
+    }
+    return clean;
+  }
+
+  async function syncPlayerToCloud(player) {
+    if (!isCloudEnabled() || !player) return { ok: false };
+    try {
+      const { error } = await supabaseClient.from('players').upsert({
+        id: player.id,
+        name: player.name,
+        faction: player.faction,
+        points: Number(player.points) || 0,
+        visited_booths: serializeBoothsForCloud(player),
+        created_at: player.createdAt || new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      });
+      if (error) {
+        console.warn('Supabase player sync skipped:', error.message);
+        return { ok: false, error: error.message };
+      }
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  }
+
+  function getCurrentPlayerId() {
+    return localStorage.getItem(CURRENT_PLAYER_KEY) || '';
+  }
+
+  function setCurrentPlayerId(id) {
+    if (!id) localStorage.removeItem(CURRENT_PLAYER_KEY);
+    else localStorage.setItem(CURRENT_PLAYER_KEY, id);
+  }
+
+  function getCurrentPlayer() {
+    const id = getCurrentPlayerId();
+    if (!id) return null;
+    return getPlayers().find((p) => p.id === id) || null;
+  }
+
+  function normalizePlayerName(name) {
+    return String(name || '')
+      .trim()
+      .replace(/\s+/g, ' ')
+      .toLowerCase()
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي');
+  }
+
+  function getRenameLocks() {
+    try {
+      return JSON.parse(localStorage.getItem(RENAME_LOCKS_KEY) || '{}') || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function hasUsedNameChange(playerId) {
+    if (!playerId) return false;
+    const locks = getRenameLocks();
+    if (locks[playerId]) return true;
+    const plr = getPlayers().find((p) => p.id === playerId);
+    return Boolean(plr && Number(plr.nameChangesCount || 0) >= 1);
+  }
+
+  function markNameChangeUsed(playerId) {
+    if (!playerId) return;
+    const locks = getRenameLocks();
+    locks[playerId] = true;
+    try {
+      localStorage.setItem(RENAME_LOCKS_KEY, JSON.stringify(locks));
+    } catch (e) {}
+  }
+
+  function isNameTaken(name, excludePlayerId) {
+    const norm = normalizePlayerName(name);
+    if (!norm) return false;
+    return getPlayers().some(
+      (p) => p.id !== excludePlayerId && normalizePlayerName(p.name) === norm
+    );
+  }
+
+  function registerNewPlayer(name, faction) {
+    const cleanName = String(name || '').trim().replace(/\s+/g, ' ');
+    if (cleanName.length < 2) {
+      return { ok: false, error: 'يرجى إدخال اسم لا يقل عن حرفين' };
+    }
+    if (isNameTaken(cleanName, null)) {
+      return { ok: false, error: 'هذا الاسم مسجل مسبقاً! اختر اسماً مختلفاً أو أضف اسمك الثنائي.' };
+    }
+
+    const cleanFaction = faction === 'doom' ? 'doom' : 'avengers';
+    const list = getPlayers();
+
+    const player = {
+      id: 'plr-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+      name: cleanName,
+      faction: cleanFaction,
+      points: 0,
+      visitedBooths: [],
+      nameChangesCount: 0,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    list.push(player);
+    savePlayers(list);
+    setCurrentPlayerId(player.id);
+    syncPlayerToCloud(player);
+    return { ok: true, player };
+  }
+
+  async function renameCurrentPlayer(playerId, newName, newFaction) {
+    const cleanName = String(newName || '').trim().replace(/\s+/g, ' ');
+    if (cleanName.length < 2) {
+      return { ok: false, error: 'يرجى إدخال اسم لا يقل عن حرفين' };
+    }
+
+    if (isCloudEnabled()) {
+      await syncFromCloud();
+    }
+
+    const list = getPlayers();
+    const player = list.find((p) => p.id === playerId);
+    if (!player) {
+      return { ok: false, error: 'لم يتم العثور على ملفك الشخصي' };
+    }
+
+    if (hasUsedNameChange(playerId)) {
+      return { ok: false, error: 'لقد استخدمت فرصتك الوحيدة لتغيير الاسم مسبقاً!' };
+    }
+
+    if (isNameTaken(cleanName, playerId)) {
+      return { ok: false, error: 'هذا الاسم مستخدم بالفعل من مشارك آخر! اختر اسماً مختلفاً.' };
+    }
+
+    player.name = cleanName;
+    if (newFaction === 'doom' || newFaction === 'avengers') {
+      player.faction = newFaction;
+    }
+    player.nameChangesCount = 1;
+    markNameChangeUsed(playerId);
+    player.updatedAt = new Date().toISOString();
+
+    savePlayers(list);
+    await syncPlayerToCloud(player);
+    return { ok: true, player, nameChanged: true };
+  }
+
+  // Admin helper: create player without changing current browser player session
+  function createPlayerAsAdmin(name, faction, initialPoints) {
+    const cleanName = String(name || '').trim().replace(/\s+/g, ' ');
+    if (cleanName.length < 2) {
+      return { ok: false, error: 'يرجى إدخال اسم صحيح' };
+    }
+    if (isNameTaken(cleanName, null)) {
+      return { ok: false, error: 'هذا الاسم موجود بالفعل في لوحة المتصدرين!' };
+    }
+    const list = getPlayers();
+    const player = {
+      id: 'plr-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+      name: cleanName,
+      faction: faction === 'doom' ? 'doom' : 'avengers',
+      points: Math.max(0, Number(initialPoints) || 0),
+      visitedBooths: [],
+      nameChangesCount: 0,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    list.push(player);
+    savePlayers(list);
+    syncPlayerToCloud(player);
+    return { ok: true, player };
+  }
+
+  function normalizeBoothCode(code) {
+    return String(code || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[\s_]+/g, '-');
+  }
+
+  function visitBooth(playerId, rawCode) {
+    const cleanCode = normalizeBoothCode(rawCode);
+    if (!cleanCode) return { ok: false, reason: 'invalid_code' };
+
+    const data = getData();
+    const booth = (data.booths || []).find(
+      (b) =>
+        normalizeBoothCode(b.code) === cleanCode ||
+        normalizeBoothCode(b.id) === cleanCode
+    );
+    if (!booth) return { ok: false, reason: 'not_found' };
+
+    const list = getPlayers();
+    const player = list.find((p) => p.id === playerId);
+    if (!player) return { ok: false, reason: 'no_player' };
+
+    player.visitedBooths = Array.isArray(player.visitedBooths) ? player.visitedBooths : [];
+    const already = player.visitedBooths.some(
+      (v) => v.boothId === booth.id || normalizeBoothCode(v.code) === normalizeBoothCode(booth.code)
+    );
+    if (already) {
+      return { ok: true, alreadyVisited: true, booth, player };
+    }
+
+    const earned = Number(booth.points) || 0;
+    player.visitedBooths.push({
+      boothId: booth.id,
+      code: booth.code,
+      name: booth.name,
+      points: earned,
+      visitedAt: new Date().toISOString()
+    });
+    player.points = (Number(player.points) || 0) + earned;
+    player.updatedAt = new Date().toISOString();
+
+    savePlayers(list);
+    syncPlayerToCloud(player);
+    return { ok: true, alreadyVisited: false, booth, player, earned };
+  }
+
+  async function adjustPlayerPointsAsync(playerId, delta) {
+    const amount = Number(delta);
+    if (Number.isNaN(amount)) return null;
+
+    // Fetch latest row from Supabase first to avoid overwriting another scorer's points
+    if (isCloudEnabled()) {
+      try {
+        const { data: freshRow, error } = await supabaseClient
+          .from('players')
+          .select('id, name, faction, points, visited_booths, created_at, updated_at')
+          .eq('id', playerId)
+          .maybeSingle();
+
+        if (!error && freshRow) {
+          const list = getPlayers();
+          const idx = list.findIndex((p) => p.id === playerId);
+          const rawBooths = Array.isArray(freshRow.visited_booths) ? freshRow.visited_booths : [];
+          const metaEntry = rawBooths.find((x) => x && x.__meta === true);
+          const cleanBooths = rawBooths.filter((x) => !x || x.__meta !== true);
+          const renamedInCloud = Boolean(metaEntry && metaEntry.renamed) || hasUsedNameChange(playerId);
+          const merged = {
+            id: freshRow.id,
+            name: freshRow.name,
+            faction: freshRow.faction === 'doom' ? 'doom' : 'avengers',
+            points: Math.max(0, (Number(freshRow.points) || 0) + amount),
+            visitedBooths: cleanBooths,
+            nameChangesCount: renamedInCloud ? 1 : 0,
+            createdAt: freshRow.created_at,
+            updatedAt: new Date().toISOString()
+          };
+          if (idx >= 0) list[idx] = merged;
+          else list.push(merged);
+          savePlayers(list);
+          await syncPlayerToCloud(merged);
+          return merged;
+        }
+      } catch (e) {
+        console.warn('Cloud point update fallback to local:', e);
+      }
+    }
+
+    return adjustPlayerPoints(playerId, amount);
+  }
+
+  function adjustPlayerPoints(playerId, delta) {
+    const amount = Number(delta);
+    if (Number.isNaN(amount)) return null;
+    const list = getPlayers();
+    const player = list.find((p) => p.id === playerId);
+    if (!player) return null;
+
+    player.points = Math.max(0, (Number(player.points) || 0) + amount);
+    player.updatedAt = new Date().toISOString();
+    savePlayers(list);
+    syncPlayerToCloud(player);
+    return player;
+  }
+
+  function deletePlayer(playerId) {
+    const list = getPlayers().filter((p) => p.id !== playerId);
+    savePlayers(list);
+    if (getCurrentPlayerId() === playerId) {
+      setCurrentPlayerId('');
+    }
+    if (isCloudEnabled()) {
+      supabaseClient
+        .from('players')
+        .delete()
+        .eq('id', playerId)
+        .then(({ error }) => {
+          if (error) console.warn('Supabase player delete skipped:', error.message);
+        });
+    }
+    return list;
+  }
+
   function generateId(prefix) {
     return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
   }
@@ -552,6 +958,8 @@
   window.DoomsdayStore = {
     STORAGE_KEY,
     REGISTRATIONS_KEY,
+    PLAYERS_KEY,
+    CURRENT_PLAYER_KEY,
     DEFAULT_DATA,
     getData,
     saveData,
@@ -560,6 +968,20 @@
     saveRegistrations,
     addRegistration,
     deleteRegistration,
+    getPlayers,
+    savePlayers,
+    getCurrentPlayerId,
+    setCurrentPlayerId,
+    getCurrentPlayer,
+    hasUsedNameChange,
+    isNameTaken,
+    registerNewPlayer,
+    renameCurrentPlayer,
+    createPlayerAsAdmin,
+    visitBooth,
+    adjustPlayerPoints,
+    adjustPlayerPointsAsync,
+    deletePlayer,
     generateId,
     escapeHtml,
     sanitizeUrl,

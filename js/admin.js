@@ -9,6 +9,30 @@
   const Store = window.DoomsdayStore;
   const { escapeHtml } = Store;
   const AUTH_SESSION_KEY = 'doomsday_admin_authed';
+  const AUTH_ROLE_KEY = 'doomsday_admin_role';
+  const POINTS_ONLY_ROLE = 'مسجل نقاط';
+
+  function isPointsRecorderOnly() {
+    return (sessionStorage.getItem(AUTH_ROLE_KEY) || '') === POINTS_ONLY_ROLE;
+  }
+
+  function applyRolePermissions() {
+    const restricted = isPointsRecorderOnly();
+    document.querySelectorAll('.admin-nav-btn').forEach((btn) => {
+      const tab = btn.getAttribute('data-tab');
+      if (restricted) {
+        btn.style.display = tab === 'tab-points' ? 'flex' : 'none';
+      } else {
+        btn.style.display = 'flex';
+      }
+    });
+    if (restricted) {
+      switchTab('tab-points');
+    } else {
+      const hasActive = document.querySelector('.admin-tab.active');
+      if (!hasActive) switchTab('tab-overview');
+    }
+  }
 
   function showToast(message) {
     const toast = document.getElementById('comicToast');
@@ -20,6 +44,9 @@
   }
 
   function switchTab(tabId) {
+    if (isPointsRecorderOnly() && tabId !== 'tab-points') {
+      tabId = 'tab-points';
+    }
     document.querySelectorAll('.admin-tab').forEach((t) => t.classList.remove('active'));
     document.querySelectorAll('.admin-nav-btn').forEach((b) => b.classList.remove('active'));
 
@@ -35,16 +62,20 @@
 
   function refreshAllViews() {
     const data = Store.getData();
-    const regs = Store.getRegistrations();
+    const players = Store.getPlayers();
 
-    // Overview stats
-    const avCount = regs.filter((r) => r.faction === 'avengers').length;
-    const doomCount = regs.filter((r) => r.faction === 'doom').length;
-    document.getElementById('statTotalReg').textContent = String(regs.length);
+    // Overview stats (reflects live participants from initial entry)
+    const avCount = players.filter((p) => p.faction === 'avengers').length;
+    const doomCount = players.filter((p) => p.faction === 'doom').length;
+    document.getElementById('statTotalReg').textContent = String(players.length);
     document.getElementById('statAvengersReg').textContent = String(avCount);
     document.getElementById('statDoomReg').textContent = String(doomCount);
-    document.getElementById('statScheduleCount').textContent = String((data.schedule || []).length);
-    document.getElementById('statActivitiesCount').textContent = String((data.activities || []).length);
+    const boothsStatEl = document.getElementById('statBoothsCount');
+    if (boothsStatEl) boothsStatEl.textContent = String((data.booths || []).length);
+    const schStatEl = document.getElementById('statScheduleCount');
+    if (schStatEl) schStatEl.textContent = String((data.schedule || []).length);
+    const actStatEl = document.getElementById('statActivitiesCount');
+    if (actStatEl) actStatEl.textContent = String((data.activities || []).length);
 
     // Populate General Form
     const s = data.settings;
@@ -90,6 +121,8 @@
     renderActivitiesList(data.activities || []);
     renderFaqList(data.faqs || []);
     renderAdminsList(data.admins || []);
+    renderBoothsList(data.booths || []);
+    renderPointsList();
     renderRegistrationsTable();
     updateCloudStatusUI();
   }
@@ -127,8 +160,8 @@
         <div class="admin-item-row">
           <div>
             <strong>${escapeHtml(org.icon || '⚡')} ${escapeHtml(org.name)}</strong>
-            <span style="color:#555; font-size:0.85rem; margin-inline-start:0.5rem;">(${escapeHtml(org.role || '')})</span>
-            <div style="font-size:0.88rem; color:#333; margin-top:0.25rem;">${escapeHtml(org.description || '')}</div>
+            <span style="color:var(--text-muted); font-size:0.85rem; margin-inline-start:0.5rem;">(${escapeHtml(org.role || '')})</span>
+            <div style="font-size:0.88rem; color:var(--text-muted); margin-top:0.25rem;">${escapeHtml(org.description || '')}</div>
           </div>
           <div class="admin-item-actions">
             <button type="button" class="btn-comic btn-gold btn-sm" data-edit-org="${escapeHtml(org.id)}">✏️ تعديل</button>
@@ -156,7 +189,7 @@
               ${escapeHtml(item.time)}
             </span>
             <strong style="margin-inline-start:0.4rem;">${escapeHtml(item.title)}</strong>
-            <div style="font-size:0.86rem; color:#444; margin-top:0.25rem;">
+            <div style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">
               ${escapeHtml(item.speaker || '')} ${item.location ? '• ' + escapeHtml(item.location) : ''}
             </div>
           </div>
@@ -185,8 +218,8 @@
         <div class="admin-item-row">
           <div>
             <strong>${escapeHtml(act.icon || '⚔️')} ${escapeHtml(act.title)}</strong>
-            <span style="color:#555; font-size:0.85rem; margin-inline-start:0.5rem;">[${escapeHtml(act.category || '')}]</span>
-            <div style="font-size:0.88rem; color:#333; margin-top:0.25rem;">${escapeHtml(act.description || '')}</div>
+            <span style="color:var(--text-muted); font-size:0.85rem; margin-inline-start:0.5rem;">[${escapeHtml(act.category || '')}]</span>
+            <div style="font-size:0.88rem; color:var(--text-muted); margin-top:0.25rem;">${escapeHtml(act.description || '')}</div>
           </div>
           <div class="admin-item-actions">
             <button type="button" class="btn-comic btn-gold btn-sm" data-edit-act="${escapeHtml(act.id)}">✏️ تعديل</button>
@@ -211,7 +244,7 @@
         <div class="admin-item-row">
           <div>
             <strong>❓ ${escapeHtml(faq.question)}</strong>
-            <div style="font-size:0.88rem; color:#333; margin-top:0.25rem;">${escapeHtml(faq.answer)}</div>
+            <div style="font-size:0.88rem; color:var(--text-muted); margin-top:0.25rem;">${escapeHtml(faq.answer)}</div>
           </div>
           <div class="admin-item-actions">
             <button type="button" class="btn-comic btn-gold btn-sm" data-edit-faq="${escapeHtml(faq.id)}">✏️ تعديل</button>
@@ -223,9 +256,35 @@
       .join('');
   }
 
+  function exportPlayersCsv() {
+    const players = Store.getPlayers();
+    const headers = ['المركز', 'الاسم', 'الفصيل', 'النقاط', 'عدد البوثات المزارة', 'تاريخ التسجيل'];
+    const csvEscape = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+    const rows = players.map((p, i) => [
+      i + 1,
+      p.name,
+      p.faction === 'doom' ? 'TEAM DOCTOR DOOM' : 'TEAM AVENGERS',
+      Number(p.points) || 0,
+      (p.visitedBooths || []).length,
+      p.createdAt || ''
+    ]);
+
+    const csvContent = '\uFEFF' + [headers, ...rows].map((row) => row.map(csvEscape).join(',')).join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `doomsday-leaderboard-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('تم تصدير قائمة المتصدرين والنقاط بنجاح');
+  }
+
   /* ================= REGISTRATIONS ================= */
   function renderRegistrationsTable() {
     const tbody = document.getElementById('adminRegTableBody');
+    if (!tbody) return;
     const query = (document.getElementById('regSearchInput').value || '').trim().toLowerCase();
     const factionFilter = document.getElementById('regFactionFilter').value || 'all';
 
@@ -296,6 +355,193 @@
     showToast('📥 تم تصدير قائمة المسجلين بنجاح!');
   }
 
+  /* ================= BOOTHS & QR GENERATOR ================= */
+  let activeQrBooth = null;
+
+  function getQrBaseUrl() {
+    const input = document.getElementById('qrBaseUrlInput');
+    if (input && input.value.trim()) {
+      return input.value.trim().replace(/\?.*$/, '');
+    }
+    const loc = window.location;
+    const base = `${loc.origin}${loc.pathname.replace(/admin\.html$/i, 'index.html')}`;
+    if (input && !input.value) input.value = base;
+    return base;
+  }
+
+  function renderBoothsList(list) {
+    const el = document.getElementById('adminBoothsList');
+    if (!el) return;
+    getQrBaseUrl();
+    if (!list.length) {
+      el.innerHTML = '<div class="comic-panel">لا توجد بوثات ألعاب مضافة حالياً.</div>';
+      return;
+    }
+    el.innerHTML = list
+      .map((b) => {
+        const tagCls = b.faction === 'avengers' ? 'tag-avengers' : b.faction === 'doom' ? 'tag-doom' : 'tag-both';
+        return `
+          <div class="admin-item-row">
+            <div>
+              <strong>${escapeHtml(b.name)}</strong>
+              <span class="faction-tag ${tagCls}" style="margin-inline-start:0.45rem;" dir="ltr">${escapeHtml(b.code)}</span>
+              <span class="faction-tag tag-both" style="margin-inline-start:0.35rem;">+${Number(b.points) || 0} نقطة</span>
+              <div style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">
+                ${escapeHtml(b.location || '')} ${b.description ? '— ' + escapeHtml(b.description) : ''}
+              </div>
+            </div>
+            <div class="admin-item-actions">
+              <button type="button" class="btn-comic btn-green btn-sm" data-qr-booth="${escapeHtml(b.id)}">توليد باركود QR</button>
+              <button type="button" class="btn-comic btn-gold btn-sm" data-edit-booth="${escapeHtml(b.id)}">تعديل</button>
+              <button type="button" class="btn-comic btn-red btn-sm" data-del-booth="${escapeHtml(b.id)}">حذف</button>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function openQrPreview(booth) {
+    activeQrBooth = booth;
+    const card = document.getElementById('qrPreviewCard');
+    const titleEl = document.getElementById('qrPreviewTitle');
+    const codeEl = document.getElementById('qrPreviewCode');
+    const host = document.getElementById('qrCanvasHost');
+    const urlInput = document.getElementById('qrPreviewUrl');
+    if (!card || !host) return;
+
+    const baseUrl = getQrBaseUrl();
+    const scanUrl = `${baseUrl}?booth=${encodeURIComponent(booth.code)}`;
+
+    titleEl.textContent = booth.name;
+    codeEl.textContent = `CODE: ${booth.code} • +${Number(booth.points) || 0} PTS`;
+    urlInput.value = scanUrl;
+    host.innerHTML = '';
+
+    if (typeof window.QRCode === 'function') {
+      new window.QRCode(host, {
+        text: scanUrl,
+        width: 220,
+        height: 220,
+        colorDark: '#050608',
+        colorLight: '#ffffff',
+        correctLevel: window.QRCode.CorrectLevel.H
+      });
+    } else {
+      host.innerHTML = '<div style="color:#000; padding:1rem;">تعذر تحميل مكتبة QRCode (تحقق من الإنترنت)</div>';
+    }
+
+    card.style.display = 'block';
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function downloadActiveQrPng() {
+    if (!activeQrBooth) return;
+    const host = document.getElementById('qrCanvasHost');
+    const qrCanvas = host?.querySelector('canvas');
+    const qrImg = host?.querySelector('img');
+    const source = qrCanvas || qrImg;
+    if (!source) {
+      showToast('لم يتم توليد الباركود بعد');
+      return;
+    }
+
+    const out = document.createElement('canvas');
+    out.width = 420;
+    out.height = 520;
+    const ctx = out.getContext('2d');
+
+    ctx.fillStyle = '#090b0f';
+    ctx.fillRect(0, 0, out.width, out.height);
+
+    ctx.strokeStyle = activeQrBooth.faction === 'avengers' ? '#e53935' : '#46c954';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(12, 12, out.width - 24, out.height - 24);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('DOOMSDAY • EVENT PASSPORT', out.width / 2, 54);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(85, 78, 250, 250);
+    ctx.drawImage(source, 100, 93, 220, 220);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText(activeQrBooth.name, out.width / 2, 378);
+
+    ctx.fillStyle = activeQrBooth.faction === 'avengers' ? '#ff6b6b' : '#46c954';
+    ctx.font = 'bold 18px monospace';
+    ctx.fillText(`CODE: ${activeQrBooth.code}  |  +${Number(activeQrBooth.points) || 0} PTS`, out.width / 2, 418);
+
+    ctx.fillStyle = '#9aa1b0';
+    ctx.font = '15px sans-serif';
+    ctx.fillText('امسح الباركود بكاميرا الجوال لختم البوث', out.width / 2, 464);
+
+    const a = document.createElement('a');
+    a.href = out.toDataURL('image/png');
+    a.download = `doomsday-qr-${activeQrBooth.code}.png`;
+    a.click();
+    showToast('تم تحميل صورة الباركود الجاهزة للطباعة');
+  }
+
+  /* ================= ADD POINTS & LEADERBOARD ADMIN ================= */
+  function renderPointsList() {
+    const el = document.getElementById('adminPointsList');
+    if (!el) return;
+
+    const query = (document.getElementById('pointsSearchInput')?.value || '').trim().toLowerCase();
+    const factionFilter = document.getElementById('pointsFactionFilter')?.value || 'all';
+
+    let players = Store.getPlayers().map((p, idx) => ({ ...p, rank: idx + 1 }));
+    if (factionFilter !== 'all') {
+      players = players.filter((p) => p.faction === factionFilter);
+    }
+    if (query) {
+      players = players.filter((p) => (p.name || '').toLowerCase().includes(query));
+    }
+
+    if (!players.length) {
+      el.innerHTML = '<div class="comic-panel" style="text-align:center; color:var(--text-muted);">لا يوجد مشاركون مطابقون للبحث حالياً.</div>';
+      return;
+    }
+
+    el.innerHTML = players
+      .map((p) => {
+        const tag =
+          p.faction === 'doom'
+            ? '<span class="faction-tag tag-doom">TEAM DOOM</span>'
+            : '<span class="faction-tag tag-avengers">TEAM AVENGERS</span>';
+        return `
+          <div class="admin-item-row points-player-row">
+            <div>
+              <span class="comic-en" style="color:var(--text-muted); margin-inline-end:0.45rem;">#${p.rank}</span>
+              <strong style="font-size:1.05rem;">${escapeHtml(p.name)}</strong>
+              <span style="margin-inline-start:0.45rem;">${tag}</span>
+              <div style="font-size:0.84rem; color:var(--text-muted); margin-top:0.25rem;">
+                النقاط الحالية: <strong style="color:#fff; font-size:1rem;">${Number(p.points) || 0}</strong>
+                • البوثات المزارة: <strong>${(p.visitedBooths || []).length}</strong>
+              </div>
+            </div>
+
+            <div class="points-actions-bar">
+              <button type="button" class="btn-comic btn-green btn-sm" data-add-pts="${escapeHtml(p.id)}" data-delta="10">+10</button>
+              <button type="button" class="btn-comic btn-green btn-sm" data-add-pts="${escapeHtml(p.id)}" data-delta="25">+25</button>
+              <button type="button" class="btn-comic btn-green btn-sm" data-add-pts="${escapeHtml(p.id)}" data-delta="50">+50</button>
+              <button type="button" class="btn-comic btn-gold btn-sm" data-add-pts="${escapeHtml(p.id)}" data-delta="100">+100</button>
+              <div class="custom-pts-group">
+                <input type="number" class="comic-input custom-pts-input" data-custom-pts-input="${escapeHtml(p.id)}" placeholder="+/-" dir="ltr" />
+                <button type="button" class="btn-comic btn-paper btn-sm" data-apply-custom-pts="${escapeHtml(p.id)}">تطبيق</button>
+              </div>
+              ${isPointsRecorderOnly() ? '' : `<button type="button" class="btn-comic btn-red btn-sm" data-del-player="${escapeHtml(p.id)}" title="حذف اللاعب">حذف</button>`}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
   /* ================= ADMINS ================= */
   function renderAdminsList(list) {
     const el = document.getElementById('adminAccountsList');
@@ -311,7 +557,7 @@
           <div>
             <strong>👤 ${escapeHtml(adm.name)}</strong>
             <span class="faction-tag tag-both" style="margin-inline-start:0.5rem;">${escapeHtml(adm.role || 'أدمن')}</span>
-            <div style="font-size:0.86rem; color:#444; margin-top:0.25rem;" dir="ltr">
+            <div style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;" dir="ltr">
               Username: <strong>${escapeHtml(adm.username)}</strong>
             </div>
           </div>
@@ -330,8 +576,12 @@
     document.getElementById('adminLoginScreen').style.display = 'none';
     document.getElementById('adminShell').style.display = 'grid';
     const currentName = sessionStorage.getItem('doomsday_admin_name') || 'المدير العام';
+    const currentRole = sessionStorage.getItem(AUTH_ROLE_KEY) || '';
     const badge = document.getElementById('currentAdminBadge');
-    if (badge) badge.textContent = `👤 مسجل الدخول: ${currentName}`;
+    if (badge) {
+      badge.textContent = currentRole ? `${currentName} (${currentRole})` : currentName;
+    }
+    applyRolePermissions();
     refreshAllViews();
   }
 
@@ -348,13 +598,19 @@
       showLoginScreen();
     }
 
-    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const inputUser = (document.getElementById('adminUserInput').value || '').trim().toLowerCase();
       const inputPass = document.getElementById('adminPassInput').value;
+      const errEl = document.getElementById('loginErrorMsg');
+
+      // Sync latest admins from Supabase before checking login
+      if (Store.isCloudEnabled()) {
+        await Store.syncFromCloud();
+      }
+
       const data = Store.getData();
       const admins = data.admins || [];
-      const errEl = document.getElementById('loginErrorMsg');
 
       const matched = admins.find(
         (a) => (a.username || '').trim().toLowerCase() === inputUser && a.password === inputPass
@@ -369,10 +625,14 @@
       if (matched || fallbackOk) {
         sessionStorage.setItem(AUTH_SESSION_KEY, '1');
         sessionStorage.setItem('doomsday_admin_name', matched ? matched.name : 'المدير العام');
+        sessionStorage.setItem(AUTH_ROLE_KEY, matched ? matched.role || 'مدير عام — صلاحية كاملة' : 'مدير عام — صلاحية كاملة');
         errEl.style.display = 'none';
         document.getElementById('adminPassInput').value = '';
         showAdminShell();
-        showToast(`⚡ مرحباً بك يا ${matched ? matched.name : 'المدير العام'} في لوحة تحكم DOOMSDAY!`);
+        if (!isPointsRecorderOnly()) {
+          switchTab('tab-overview');
+        }
+        showToast(`مرحباً بك يا ${matched ? matched.name : 'المدير العام'}`);
       } else {
         errEl.style.display = 'block';
       }
@@ -381,6 +641,7 @@
     document.getElementById('adminLogoutBtn').addEventListener('click', () => {
       sessionStorage.removeItem(AUTH_SESSION_KEY);
       sessionStorage.removeItem('doomsday_admin_name');
+      sessionStorage.removeItem(AUTH_ROLE_KEY);
       showLoginScreen();
     });
 
@@ -713,17 +974,189 @@
       }
     });
 
-    // Registrations search, filter, delete, CSV export
-    document.getElementById('regSearchInput').addEventListener('input', renderRegistrationsTable);
-    document.getElementById('regFactionFilter').addEventListener('change', renderRegistrationsTable);
-    document.getElementById('exportCsvBtn').addEventListener('click', exportRegistrationsCsv);
+    // Registrations search, filter, delete, CSV export (guarded if tab removed)
+    document.getElementById('regSearchInput')?.addEventListener('input', renderRegistrationsTable);
+    document.getElementById('regFactionFilter')?.addEventListener('change', renderRegistrationsTable);
+    document.getElementById('exportCsvBtn')?.addEventListener('click', exportRegistrationsCsv);
 
-    document.getElementById('adminRegTableBody').addEventListener('click', (e) => {
+    document.getElementById('adminRegTableBody')?.addEventListener('click', (e) => {
       const delBtn = e.target.closest('[data-del-reg]');
       if (!delBtn) return;
       Store.deleteRegistration(delBtn.getAttribute('data-del-reg'));
       refreshAllViews();
-      showToast('🗑️ تم حذف المسجل');
+      showToast('تم حذف المسجل');
+    });
+
+    // Booths & QR Generator CRUD
+    function resetBoothForm() {
+      document.getElementById('boothForm')?.reset();
+      document.getElementById('boothEditId').value = '';
+      document.getElementById('boothFormHeading').textContent = 'إضافة بوث / لعبة جديدة';
+      document.getElementById('boothCancelBtn').style.display = 'none';
+    }
+
+    document.getElementById('boothCancelBtn')?.addEventListener('click', resetBoothForm);
+    document.getElementById('boothForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Store.getData();
+      data.booths = data.booths || [];
+      const editId = document.getElementById('boothEditId').value;
+      const cleanCode = document
+        .getElementById('boothCode')
+        .value.trim()
+        .toUpperCase()
+        .replace(/\s+/g, '-');
+
+      if (!cleanCode) {
+        showToast('يرجى إدخال كود البوث');
+        return;
+      }
+
+      const dup = data.booths.find(
+        (b) => (b.code || '').toUpperCase() === cleanCode && b.id !== editId
+      );
+      if (dup) {
+        showToast('كود البوث مستخدم بالفعل، اختر كوداً آخر');
+        return;
+      }
+
+      const payload = {
+        id: editId || Store.generateId('booth'),
+        name: document.getElementById('boothName').value.trim(),
+        code: cleanCode,
+        points: Math.max(0, Number(document.getElementById('boothPoints').value) || 0),
+        faction: document.getElementById('boothFaction').value,
+        location: document.getElementById('boothLocation').value.trim(),
+        description: document.getElementById('boothDesc').value.trim()
+      };
+
+      if (editId) {
+        data.booths = data.booths.map((b) => (b.id === editId ? payload : b));
+      } else {
+        data.booths.push(payload);
+      }
+      Store.saveData(data);
+      resetBoothForm();
+      refreshAllViews();
+      showToast('تم حفظ البوث بنجاح');
+    });
+
+    document.getElementById('adminBoothsList')?.addEventListener('click', (e) => {
+      const qrBtn = e.target.closest('[data-qr-booth]');
+      const editBtn = e.target.closest('[data-edit-booth]');
+      const delBtn = e.target.closest('[data-del-booth]');
+      const data = Store.getData();
+      data.booths = data.booths || [];
+
+      if (qrBtn) {
+        const b = data.booths.find((x) => x.id === qrBtn.getAttribute('data-qr-booth'));
+        if (b) openQrPreview(b);
+      } else if (editBtn) {
+        const b = data.booths.find((x) => x.id === editBtn.getAttribute('data-edit-booth'));
+        if (!b) return;
+        document.getElementById('boothEditId').value = b.id;
+        document.getElementById('boothName').value = b.name || '';
+        document.getElementById('boothCode').value = b.code || '';
+        document.getElementById('boothPoints').value = Number(b.points) || 0;
+        document.getElementById('boothFaction').value = b.faction || 'doom';
+        document.getElementById('boothLocation').value = b.location || '';
+        document.getElementById('boothDesc').value = b.description || '';
+        document.getElementById('boothFormHeading').textContent = `تعديل البوث: ${b.name}`;
+        document.getElementById('boothCancelBtn').style.display = 'inline-flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (delBtn) {
+        const id = delBtn.getAttribute('data-del-booth');
+        data.booths = data.booths.filter((b) => b.id !== id);
+        Store.saveData(data);
+        refreshAllViews();
+        showToast('تم حذف البوث');
+      }
+    });
+
+    document.getElementById('downloadQrPngBtn')?.addEventListener('click', downloadActiveQrPng);
+    document.getElementById('copyQrUrlBtn')?.addEventListener('click', () => {
+      const val = document.getElementById('qrPreviewUrl')?.value || '';
+      if (!val) return;
+      navigator.clipboard?.writeText(val).then(
+        () => showToast('تم نسخ رابط مسح البوث'),
+        () => showToast('انسخ الرابط يدوياً من الخانة')
+      );
+    });
+    document.getElementById('closeQrPreviewBtn')?.addEventListener('click', () => {
+      document.getElementById('qrPreviewCard').style.display = 'none';
+    });
+
+    // Add Points & Players Management
+    document.getElementById('pointsSearchInput')?.addEventListener('input', renderPointsList);
+    document.getElementById('pointsFactionFilter')?.addEventListener('change', renderPointsList);
+    document.getElementById('exportPlayersCsvBtn')?.addEventListener('click', exportPlayersCsv);
+    document.getElementById('refreshPointsBtn')?.addEventListener('click', async () => {
+      if (Store.isCloudEnabled()) {
+        await Store.syncFromCloud();
+      }
+      refreshAllViews();
+      showToast('تم تحديث قائمة المشاركين والنقاط');
+    });
+
+    document.getElementById('adminAddPlayerForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newPlayerName').value.trim();
+      const faction = document.getElementById('newPlayerFaction').value;
+      const initPts = Number(document.getElementById('newPlayerInitPts').value) || 0;
+      if (Store.isCloudEnabled()) {
+        await Store.syncFromCloud();
+      }
+      const res = Store.createPlayerAsAdmin(name, faction, initPts);
+      if (!res.ok) {
+        showToast(res.error);
+        return;
+      }
+      e.target.reset();
+      refreshAllViews();
+      showToast(`تمت إضافة المشارك "${res.player.name}" بنجاح`);
+    });
+
+    document.getElementById('adminPointsList')?.addEventListener('click', async (e) => {
+      const addBtn = e.target.closest('[data-add-pts]');
+      const customBtn = e.target.closest('[data-apply-custom-pts]');
+      const delBtn = e.target.closest('[data-del-player]');
+
+      if (addBtn) {
+        if (addBtn.disabled) return;
+        addBtn.disabled = true;
+        const id = addBtn.getAttribute('data-add-pts');
+        const delta = Number(addBtn.getAttribute('data-delta')) || 0;
+        const updated = await Store.adjustPlayerPointsAsync(id, delta);
+        if (updated) {
+          refreshAllViews();
+          showToast(`تمت إضافة +${delta} نقطة لـ ${updated.name} (الإجمالي: ${updated.points})`);
+        } else {
+          addBtn.disabled = false;
+        }
+      } else if (customBtn) {
+        if (customBtn.disabled) return;
+        const id = customBtn.getAttribute('data-apply-custom-pts');
+        const input = document.querySelector(`[data-custom-pts-input="${id}"]`);
+        const delta = Number(input?.value);
+        if (!input || input.value === '' || Number.isNaN(delta)) {
+          showToast('أدخل عدد النقاط أولاً');
+          return;
+        }
+        customBtn.disabled = true;
+        const updated = await Store.adjustPlayerPointsAsync(id, delta);
+        if (updated) {
+          refreshAllViews();
+          const sign = delta >= 0 ? `+${delta}` : String(delta);
+          showToast(`تم تحديث نقاط ${updated.name} (${sign}) — الإجمالي: ${updated.points}`);
+        } else {
+          customBtn.disabled = false;
+        }
+      } else if (delBtn && !isPointsRecorderOnly()) {
+        const id = delBtn.getAttribute('data-del-player');
+        Store.deletePlayer(id);
+        refreshAllViews();
+        showToast('تم حذف المشارك');
+      }
     });
 
     // Admins CRUD
@@ -875,7 +1308,7 @@
       const backup = {
         exportedAt: new Date().toISOString(),
         eventData: Store.getData(),
-        registrations: Store.getRegistrations()
+        players: Store.getPlayers()
       };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -884,7 +1317,7 @@
       a.download = `doomsday-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('📤 تم تصدير النسخة الاحتياطية بنجاح!');
+      showToast('تم تصدير النسخة الاحتياطية بنجاح');
     });
 
     document.getElementById('importJsonInput').addEventListener('change', (e) => {
@@ -895,11 +1328,11 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (parsed.eventData) Store.saveData(parsed.eventData);
-          if (Array.isArray(parsed.registrations)) Store.saveRegistrations(parsed.registrations);
+          if (Array.isArray(parsed.players)) Store.savePlayers(parsed.players);
           refreshAllViews();
-          showToast('✅ تم استيراد النسخة الاحتياطية بنجاح!');
+          showToast('تم استيراد النسخة الاحتياطية بنجاح');
         } catch (err) {
-          showToast('❌ ملف JSON غير صالح');
+          showToast('ملف JSON غير صالح');
         }
       };
       reader.readAsText(file);
@@ -916,7 +1349,7 @@
 
     // Sync if registrations arrive from main site in another tab
     window.addEventListener('storage', (e) => {
-      if (e.key === Store.STORAGE_KEY || e.key === Store.REGISTRATIONS_KEY) {
+      if (e.key === Store.STORAGE_KEY || e.key === Store.REGISTRATIONS_KEY || e.key === Store.PLAYERS_KEY) {
         refreshAllViews();
       }
     });
