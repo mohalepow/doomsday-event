@@ -352,8 +352,8 @@
         </div>
 
         <div id="gatePhoneGroup" class="form-group" style="margin-bottom:1rem;">
-          <label class="form-label" for="gatePlayerPhone">رقم الجوال *</label>
-          <input id="gatePlayerPhone" class="comic-input" type="tel" required placeholder="05XXXXXXXX" dir="ltr" autocomplete="tel" />
+          <label class="form-label" for="gatePlayerPhone">رقم الجوال (10 أرقام) *</label>
+          <input id="gatePlayerPhone" class="comic-input" type="tel" inputmode="numeric" required maxlength="10" pattern="[0-9٠-٩]{10}" title="يجب أن يتكون رقم الجوال من 10 أرقام بالضبط" placeholder="05XXXXXXXX" dir="ltr" autocomplete="tel" />
           <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">رقم الجوال خاص بالإدارة فقط ولا يظهر للعامة</span>
         </div>
 

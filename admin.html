@@ -134,8 +134,8 @@
               <input id="newPlayerName" class="comic-input" type="text" required placeholder="الاسم العادي أو الثنائي" />
             </div>
             <div class="form-group">
-              <label class="form-label" for="newPlayerPhone">رقم الجوال</label>
-              <input id="newPlayerPhone" class="comic-input" type="tel" dir="ltr" placeholder="05XXXXXXXX" />
+              <label class="form-label" for="newPlayerPhone">رقم الجوال (10 أرقام)</label>
+              <input id="newPlayerPhone" class="comic-input" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9٠-٩]{10}" title="يجب أن يتكون رقم الجوال من 10 أرقام بالضبط" dir="ltr" placeholder="05XXXXXXXX" />
             </div>
             <div class="form-group">
               <label class="form-label" for="newPlayerFaction">الفصيل</label>

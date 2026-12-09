@@ -712,14 +712,21 @@
     );
   }
 
+  function normalizePhoneDigits(phone) {
+    return String(phone || '')
+      .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/\D/g, '');
+  }
+
   function registerNewPlayer(name, faction, phone) {
     const cleanName = String(name || '').trim().replace(/\s+/g, ' ');
-    const cleanPhone = String(phone || '').trim().replace(/\s+/g, '');
+    const cleanPhone = normalizePhoneDigits(phone);
     if (cleanName.length < 2) {
       return { ok: false, error: 'يرجى إدخال اسم لا يقل عن حرفين' };
     }
-    if (cleanPhone.replace(/\D/g, '').length < 9) {
-      return { ok: false, error: 'يرجى إدخال رقم جوال صحيح (9 أرقام على الأقل)' };
+    if (cleanPhone.length !== 10) {
+      return { ok: false, error: 'يجب أن يتكون رقم الجوال من 10 أرقام بالضبط (مثال: 05XXXXXXXX)' };
     }
     if (isNameTaken(cleanName, null)) {
       return { ok: false, error: 'هذا الاسم مسجل مسبقاً! اختر اسماً مختلفاً أو أضف اسمك الثنائي.' };
@@ -787,9 +794,12 @@
   // Admin helper: create player without changing current browser player session
   function createPlayerAsAdmin(name, faction, initialPoints, phone) {
     const cleanName = String(name || '').trim().replace(/\s+/g, ' ');
-    const cleanPhone = String(phone || '').trim().replace(/\s+/g, '');
+    const cleanPhone = normalizePhoneDigits(phone);
     if (cleanName.length < 2) {
       return { ok: false, error: 'يرجى إدخال اسم صحيح' };
+    }
+    if (cleanPhone && cleanPhone.length !== 10) {
+      return { ok: false, error: 'يجب أن يتكون رقم الجوال من 10 أرقام بالضبط' };
     }
     if (isNameTaken(cleanName, null)) {
       return { ok: false, error: 'هذا الاسم موجود بالفعل في لوحة المتصدرين!' };
