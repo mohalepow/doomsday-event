@@ -123,6 +123,7 @@
     renderAdminsList(data.admins || []);
     renderBoothsList(data.booths || []);
     renderPointsList();
+    renderAllPlayersTable();
     renderRegistrationsTable();
     updateCloudStatusUI();
   }
@@ -258,12 +259,13 @@
 
   function exportPlayersCsv() {
     const players = Store.getPlayers();
-    const headers = ['المركز', 'الاسم', 'الفصيل', 'النقاط', 'عدد البوثات المزارة', 'تاريخ التسجيل'];
+    const headers = ['المركز', 'الاسم', 'رقم الجوال', 'الفصيل', 'النقاط', 'عدد البوثات المزارة', 'تاريخ التسجيل'];
     const csvEscape = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
 
     const rows = players.map((p, i) => [
       i + 1,
       p.name,
+      p.phone || '',
       p.faction === 'doom' ? 'TEAM DOCTOR DOOM' : 'TEAM AVENGERS',
       Number(p.points) || 0,
       (p.visitedBooths || []).length,
@@ -275,10 +277,10 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `doomsday-leaderboard-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `doomsday-participants-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('تم تصدير قائمة المتصدرين والنقاط بنجاح');
+    showToast('تم تصدير قائمة جميع المشاركين بنجاح');
   }
 
   /* ================= REGISTRATIONS ================= */
@@ -499,7 +501,11 @@
       players = players.filter((p) => p.faction === factionFilter);
     }
     if (query) {
-      players = players.filter((p) => (p.name || '').toLowerCase().includes(query));
+      players = players.filter(
+        (p) =>
+          (p.name || '').toLowerCase().includes(query) ||
+          (p.phone || '').toLowerCase().includes(query)
+      );
     }
 
     if (!players.length) {
@@ -513,11 +519,15 @@
           p.faction === 'doom'
             ? '<span class="faction-tag tag-doom">TEAM DOOM</span>'
             : '<span class="faction-tag tag-avengers">TEAM AVENGERS</span>';
+        const phoneHtml = p.phone
+          ? `<span style="color:var(--text-muted); font-size:0.86rem; margin-inline-start:0.5rem;" dir="ltr">${escapeHtml(p.phone)}</span>`
+          : '';
         return `
           <div class="admin-item-row points-player-row">
             <div>
               <span class="comic-en" style="color:var(--text-muted); margin-inline-end:0.45rem;">#${p.rank}</span>
               <strong style="font-size:1.05rem;">${escapeHtml(p.name)}</strong>
+              ${phoneHtml}
               <span style="margin-inline-start:0.45rem;">${tag}</span>
               <div style="font-size:0.84rem; color:var(--text-muted); margin-top:0.25rem;">
                 النقاط الحالية: <strong style="color:#fff; font-size:1rem;">${Number(p.points) || 0}</strong>
@@ -537,6 +547,60 @@
               ${isPointsRecorderOnly() ? '' : `<button type="button" class="btn-comic btn-red btn-sm" data-del-player="${escapeHtml(p.id)}" title="حذف اللاعب">حذف</button>`}
             </div>
           </div>
+        `;
+      })
+      .join('');
+  }
+
+  /* ================= ALL PARTICIPANTS TABLE ================= */
+  function renderAllPlayersTable() {
+    const tbody = document.getElementById('allPlayersTableBody');
+    const countEl = document.getElementById('allPlayersTotalCount');
+    if (!tbody) return;
+
+    const query = (document.getElementById('allPlayersSearchInput')?.value || '').trim().toLowerCase();
+    const factionFilter = document.getElementById('allPlayersFactionFilter')?.value || 'all';
+    const totalBooths = (Store.getData().booths || []).length;
+
+    let players = Store.getPlayers();
+    if (countEl) countEl.textContent = String(players.length);
+
+    if (factionFilter !== 'all') {
+      players = players.filter((p) => p.faction === factionFilter);
+    }
+    if (query) {
+      players = players.filter(
+        (p) =>
+          (p.name || '').toLowerCase().includes(query) ||
+          (p.phone || '').toLowerCase().includes(query)
+      );
+    }
+
+    if (!players.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:1.5rem; color:var(--text-muted);">لا يوجد مشاركون مطابقون للبحث.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = players
+      .map((p, idx) => {
+        const dt = p.createdAt ? new Date(p.createdAt).toLocaleString('ar-SA') : '—';
+        const tag =
+          p.faction === 'doom'
+            ? '<span class="faction-tag tag-doom">TEAM DOOM</span>'
+            : '<span class="faction-tag tag-avengers">TEAM AVENGERS</span>';
+        return `
+          <tr>
+            <td><strong class="comic-en">#${idx + 1}</strong></td>
+            <td><strong>${escapeHtml(p.name)}</strong></td>
+            <td dir="ltr">${escapeHtml(p.phone || '—')}</td>
+            <td>${tag}</td>
+            <td>${(p.visitedBooths || []).length} / ${totalBooths}</td>
+            <td><strong class="comic-en" style="color:${p.faction === 'doom' ? 'var(--doom-green)' : '#ff6b6b'};">${Number(p.points) || 0}</strong></td>
+            <td style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(dt)}</td>
+            <td>
+              <button type="button" class="btn-comic btn-red btn-sm" data-del-all-player="${escapeHtml(p.id)}">حذف</button>
+            </td>
+          </tr>
         `;
       })
       .join('');
@@ -1101,12 +1165,13 @@
     document.getElementById('adminAddPlayerForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('newPlayerName').value.trim();
+      const phone = (document.getElementById('newPlayerPhone')?.value || '').trim();
       const faction = document.getElementById('newPlayerFaction').value;
       const initPts = Number(document.getElementById('newPlayerInitPts').value) || 0;
       if (Store.isCloudEnabled()) {
         await Store.syncFromCloud();
       }
-      const res = Store.createPlayerAsAdmin(name, faction, initPts);
+      const res = Store.createPlayerAsAdmin(name, faction, initPts, phone);
       if (!res.ok) {
         showToast(res.error);
         return;
@@ -1114,6 +1179,25 @@
       e.target.reset();
       refreshAllViews();
       showToast(`تمت إضافة المشارك "${res.player.name}" بنجاح`);
+    });
+
+    // All Participants Tab Listeners
+    document.getElementById('allPlayersSearchInput')?.addEventListener('input', renderAllPlayersTable);
+    document.getElementById('allPlayersFactionFilter')?.addEventListener('change', renderAllPlayersTable);
+    document.getElementById('exportAllPlayersCsvBtn')?.addEventListener('click', exportPlayersCsv);
+    document.getElementById('refreshAllPlayersBtn')?.addEventListener('click', async () => {
+      if (Store.isCloudEnabled()) {
+        await Store.syncFromCloud();
+      }
+      refreshAllViews();
+      showToast('تم تحديث قائمة جميع المشاركين');
+    });
+    document.getElementById('allPlayersTableBody')?.addEventListener('click', (e) => {
+      const delBtn = e.target.closest('[data-del-all-player]');
+      if (!delBtn || isPointsRecorderOnly()) return;
+      Store.deletePlayer(delBtn.getAttribute('data-del-all-player'));
+      refreshAllViews();
+      showToast('تم حذف المشارك');
     });
 
     document.getElementById('adminPointsList')?.addEventListener('click', async (e) => {

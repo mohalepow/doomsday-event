@@ -55,6 +55,7 @@
       <nav style="display:flex; flex-direction:column; gap:0.5rem;">
         <button type="button" class="admin-nav-btn active" data-tab="tab-overview">نظرة عامة</button>
         <button type="button" class="admin-nav-btn" data-tab="tab-points" style="border-color: var(--doom-border); color: var(--doom-green); font-weight:800;">+ إضافة نقاط (المتصدرين)</button>
+        <button type="button" class="admin-nav-btn" data-tab="tab-all-players">جميع المشاركين</button>
         <button type="button" class="admin-nav-btn" data-tab="tab-booths">البوثات والباركود (QR)</button>
         <button type="button" class="admin-nav-btn" data-tab="tab-general">الإعدادات والهيرو</button>
         <button type="button" class="admin-nav-btn" data-tab="tab-organizers">الفرق المنظمة</button>
@@ -127,10 +128,14 @@
 
         <form id="adminAddPlayerForm" class="comic-panel panel-gold" style="margin-bottom:1.25rem;">
           <h3 style="margin:0 0 0.85rem; font-weight:800; font-size:1.05rem;">إضافة مشارك جديد يدوياً</h3>
-          <div class="form-grid" style="grid-template-columns: 2fr 1fr 1fr auto; align-items:end;">
+          <div class="form-grid" style="grid-template-columns: 1.6fr 1.2fr 1fr 0.8fr auto; align-items:end;">
             <div class="form-group">
               <label class="form-label" for="newPlayerName">اسم المشارك *</label>
               <input id="newPlayerName" class="comic-input" type="text" required placeholder="الاسم العادي أو الثنائي" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPlayerPhone">رقم الجوال</label>
+              <input id="newPlayerPhone" class="comic-input" type="tel" dir="ltr" placeholder="05XXXXXXXX" />
             </div>
             <div class="form-group">
               <label class="form-label" for="newPlayerFaction">الفصيل</label>
@@ -140,7 +145,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="newPlayerInitPts">نقاط مبدئية</label>
+              <label class="form-label" for="newPlayerInitPts">نقاط</label>
               <input id="newPlayerInitPts" class="comic-input" type="number" value="0" min="0" dir="ltr" />
             </div>
             <button type="submit" class="btn-comic btn-green btn-sm" style="height:44px;">إضافة</button>
@@ -150,8 +155,8 @@
         <div class="comic-panel" style="margin-bottom:1.25rem;">
           <div class="form-grid">
             <div class="form-group">
-              <label class="form-label" for="pointsSearchInput">بحث عن مشارك بالاسم</label>
-              <input id="pointsSearchInput" class="comic-input" type="text" placeholder="اكتب اسم المشارك للبحث السريع..." />
+              <label class="form-label" for="pointsSearchInput">بحث بالاسم أو رقم الجوال</label>
+              <input id="pointsSearchInput" class="comic-input" type="text" placeholder="ابحث بالاسم أو رقم الجوال..." />
             </div>
             <div class="form-group">
               <label class="form-label" for="pointsFactionFilter">تصفية حسب الفصيل</label>
@@ -165,6 +170,57 @@
         </div>
 
         <div id="adminPointsList" class="admin-list"></div>
+      </section>
+
+      <!-- TAB: ALL PARTICIPANTS -->
+      <section id="tab-all-players" class="admin-tab">
+        <div class="admin-topbar">
+          <div>
+            <h1 style="margin:0; font-size:1.75rem; font-weight:900;">جميع المشاركين</h1>
+            <p style="margin:0.25rem 0 0; color:var(--text-muted); font-weight:600; font-size:0.9rem;">
+              القائمة الكاملة لجميع المسجلين مع أرقام جوالاتهم (مرئية للإدارة فقط) — العدد: <strong id="allPlayersTotalCount" style="color:#fff;">0</strong>
+            </p>
+          </div>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <button type="button" id="refreshAllPlayersBtn" class="btn-comic btn-paper btn-sm">تحديث القائمة</button>
+            <button type="button" id="exportAllPlayersCsvBtn" class="btn-comic btn-gold btn-sm">تصدير Excel (CSV)</button>
+          </div>
+        </div>
+
+        <div class="comic-panel" style="margin-bottom:1.25rem;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="allPlayersSearchInput">بحث بالاسم أو رقم الجوال</label>
+              <input id="allPlayersSearchInput" class="comic-input" type="text" placeholder="ابحث بالاسم أو رقم الجوال..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="allPlayersFactionFilter">تصفية حسب الفصيل</label>
+              <select id="allPlayersFactionFilter" class="comic-select">
+                <option value="all">الكل</option>
+                <option value="avengers">TEAM AVENGERS</option>
+                <option value="doom">TEAM DOCTOR DOOM</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width:55px;">#</th>
+                <th>الاسم</th>
+                <th>رقم الجوال</th>
+                <th>الفصيل</th>
+                <th>البوثات المزارة</th>
+                <th>النقاط</th>
+                <th>تاريخ التسجيل</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="allPlayersTableBody"></tbody>
+          </table>
+        </div>
       </section>
 
       <!-- TAB: BOOTHS & PASSPORT QR GENERATOR -->

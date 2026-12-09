@@ -346,11 +346,18 @@
       </div>
 
       <form id="playerGateForm">
-        <div class="form-group" style="margin-bottom:1rem;">
+        <div class="form-group" style="margin-bottom:0.9rem;">
           <label class="form-label" for="gatePlayerName">الاسم أو الاسم الثنائي *</label>
           <input id="gatePlayerName" class="comic-input" type="text" required minlength="2" placeholder="مثال: محمد لبني" autocomplete="name" />
-          <p id="gateErrorMsg" style="display:none; margin:0.45rem 0 0; color:#ff6b6b; font-size:0.84rem; font-weight:800;"></p>
         </div>
+
+        <div id="gatePhoneGroup" class="form-group" style="margin-bottom:1rem;">
+          <label class="form-label" for="gatePlayerPhone">رقم الجوال *</label>
+          <input id="gatePlayerPhone" class="comic-input" type="tel" required placeholder="05XXXXXXXX" dir="ltr" autocomplete="tel" />
+          <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">رقم الجوال خاص بالإدارة فقط ولا يظهر للعامة</span>
+        </div>
+
+        <p id="gateErrorMsg" style="display:none; margin:0 0 0.85rem; color:#ff6b6b; font-size:0.84rem; font-weight:800;"></p>
 
         <div class="form-group" style="margin-bottom:1.25rem;">
           <span class="form-label">اختر فصيلك *</span>

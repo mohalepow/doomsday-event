@@ -443,10 +443,12 @@
             const metaEntry = rawBooths.find((x) => x && x.__meta === true);
             const cleanBooths = rawBooths.filter((x) => !x || x.__meta !== true);
             const renamedInCloud = Boolean(metaEntry && metaEntry.renamed);
+            const cloudPhone = metaEntry && typeof metaEntry.phone === 'string' ? metaEntry.phone : '';
             if (renamedInCloud) markNameChangeUsed(p.id);
             return {
               id: p.id,
               name: p.name,
+              phone: cloudPhone,
               faction: p.faction === 'doom' ? 'doom' : 'avengers',
               points: Number(p.points) || 0,
               visitedBooths: cleanBooths,
@@ -622,8 +624,10 @@
     const clean = (Array.isArray(player.visitedBooths) ? player.visitedBooths : []).filter(
       (x) => x && x.__meta !== true
     );
-    if (Number(player.nameChangesCount || 0) >= 1 || hasUsedNameChange(player.id)) {
-      clean.push({ __meta: true, renamed: true });
+    const hasRenamed = Number(player.nameChangesCount || 0) >= 1 || hasUsedNameChange(player.id);
+    const phone = String(player.phone || '').trim();
+    if (hasRenamed || phone) {
+      clean.push({ __meta: true, renamed: hasRenamed, phone });
     }
     return clean;
   }
@@ -708,10 +712,14 @@
     );
   }
 
-  function registerNewPlayer(name, faction) {
+  function registerNewPlayer(name, faction, phone) {
     const cleanName = String(name || '').trim().replace(/\s+/g, ' ');
+    const cleanPhone = String(phone || '').trim().replace(/\s+/g, '');
     if (cleanName.length < 2) {
       return { ok: false, error: 'يرجى إدخال اسم لا يقل عن حرفين' };
+    }
+    if (cleanPhone.replace(/\D/g, '').length < 9) {
+      return { ok: false, error: 'يرجى إدخال رقم جوال صحيح (9 أرقام على الأقل)' };
     }
     if (isNameTaken(cleanName, null)) {
       return { ok: false, error: 'هذا الاسم مسجل مسبقاً! اختر اسماً مختلفاً أو أضف اسمك الثنائي.' };
@@ -723,6 +731,7 @@
     const player = {
       id: 'plr-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
       name: cleanName,
+      phone: cleanPhone,
       faction: cleanFaction,
       points: 0,
       visitedBooths: [],
@@ -776,8 +785,9 @@
   }
 
   // Admin helper: create player without changing current browser player session
-  function createPlayerAsAdmin(name, faction, initialPoints) {
+  function createPlayerAsAdmin(name, faction, initialPoints, phone) {
     const cleanName = String(name || '').trim().replace(/\s+/g, ' ');
+    const cleanPhone = String(phone || '').trim().replace(/\s+/g, '');
     if (cleanName.length < 2) {
       return { ok: false, error: 'يرجى إدخال اسم صحيح' };
     }
@@ -788,6 +798,7 @@
     const player = {
       id: 'plr-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
       name: cleanName,
+      phone: cleanPhone,
       faction: faction === 'doom' ? 'doom' : 'avengers',
       points: Math.max(0, Number(initialPoints) || 0),
       visitedBooths: [],
@@ -868,9 +879,11 @@
           const metaEntry = rawBooths.find((x) => x && x.__meta === true);
           const cleanBooths = rawBooths.filter((x) => !x || x.__meta !== true);
           const renamedInCloud = Boolean(metaEntry && metaEntry.renamed) || hasUsedNameChange(playerId);
+          const cloudPhone = metaEntry && typeof metaEntry.phone === 'string' ? metaEntry.phone : (list[idx]?.phone || '');
           const merged = {
             id: freshRow.id,
             name: freshRow.name,
+            phone: cloudPhone,
             faction: freshRow.faction === 'doom' ? 'doom' : 'avengers',
             points: Math.max(0, (Number(freshRow.points) || 0) + amount),
             visitedBooths: cleanBooths,

@@ -568,14 +568,21 @@
       errEl.textContent = '';
     }
 
+    const phoneGroup = document.getElementById('gatePhoneGroup');
+    const phoneInput = document.getElementById('gatePlayerPhone');
+
     if (gateMode === 'rename') {
       if (titleEl) titleEl.textContent = 'تغيير الاسم (مرة واحدة فقط)';
       if (submitBtn) submitBtn.textContent = 'حفظ الاسم الجديد';
       if (cancelBtn) cancelBtn.style.display = 'inline-flex';
+      if (phoneGroup) phoneGroup.style.display = 'none';
+      if (phoneInput) phoneInput.required = false;
     } else {
       if (titleEl) titleEl.textContent = 'سجّل اسمك لدخول الفعالية';
       if (submitBtn) submitBtn.textContent = 'دخول وتفعيل جواز الفعالية';
       if (cancelBtn) cancelBtn.style.display = 'none';
+      if (phoneGroup) phoneGroup.style.display = 'flex';
+      if (phoneInput) phoneInput.required = true;
     }
 
     if (prefillSide) {
@@ -753,6 +760,7 @@
         const errEl = document.getElementById('gateErrorMsg');
         const submitBtn = document.getElementById('gateSubmitBtn');
         const name = (document.getElementById('gatePlayerName')?.value || '').trim();
+        const phone = (document.getElementById('gatePlayerPhone')?.value || '').trim();
         const faction = gateForm.querySelector('input[name="gateFaction"]:checked')?.value || 'doom';
 
         if (errEl) {
@@ -771,12 +779,12 @@
         if (gateMode === 'rename') {
           const cur = Store.getCurrentPlayer();
           if (!cur) {
-            res = Store.registerNewPlayer(name, faction);
+            res = Store.registerNewPlayer(name, faction, phone);
           } else {
             res = await Store.renameCurrentPlayer(cur.id, name, faction);
           }
         } else {
-          res = Store.registerNewPlayer(name, faction);
+          res = Store.registerNewPlayer(name, faction, phone);
         }
 
         if (!res.ok) {
