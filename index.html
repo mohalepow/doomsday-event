@@ -258,6 +258,45 @@
       stroke-linejoin: round;
     }
 
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cta-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.055);
+      color: #f4f6fa;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 0.82rem 2rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .cta-btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(70, 201, 84, 0.14);
+      border-color: rgba(70, 201, 84, 0.45);
+    }
+
+    .cta-btn-secondary svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     @media (max-width: 540px) {
       .closing-card {
         padding: 1.75rem 1.2rem;
@@ -270,7 +309,8 @@
         font-size: 0.84rem;
         padding: 0.34rem 0.78rem;
       }
-      .cta-btn {
+      .cta-btn,
+      .cta-btn-secondary {
         width: 100%;
       }
     }
@@ -322,10 +362,14 @@
         </strong>
       </div>
 
-      <div>
+      <div class="cta-stack">
         <a href="certificate.html" class="cta-btn">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
           استلام الشهادة
+        </a>
+        <a href="top10.html" class="cta-btn-secondary">
+          <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          أفضل 10 مراكز
         </a>
       </div>
     </article>

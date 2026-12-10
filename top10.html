@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أفضل 10 مراكز — فعالية DOOMSDAY | مبادرون × ترياق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050608;
+      --card: #0e1118;
+      --card-inner: #131722;
+      --text: #f4f6fa;
+      --muted: #9aa2b2;
+      --gold: #e5b84b;
+      --gold-light: #f6dc8f;
+      --doom: #46c954;
+      --doom-border: rgba(70, 201, 84, 0.38);
+      --avengers: #e53935;
+      --avengers-border: rgba(229, 57, 53, 0.42);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(70, 201, 84, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(229, 57, 53, 0.14) 0%, transparent 44%);
+      background-attachment: fixed;
+    }
+
+    .page-wrap {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem 3rem;
+    }
+
+    .shell {
+      width: min(880px, 100%);
+      background: linear-gradient(180deg, rgba(16, 20, 29, 0.96) 0%, rgba(10, 12, 18, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
+      align-self: flex-start;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      color: #e6eaf2;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 0.42rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-btn-gold {
+      background: linear-gradient(135deg, #c79a38, #e5b84b);
+      color: #080a0e;
+      border-color: rgba(255, 240, 190, 0.5);
+    }
+
+    .header-block {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .header-logo {
+      max-width: 210px;
+      width: 65%;
+      height: auto;
+      margin: 0 auto 0.8rem;
+      display: block;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.65));
+    }
+
+    .en-font {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: clamp(1.75rem, 4.5vw, 2.55rem);
+      font-weight: 900;
+      background: linear-gradient(180deg, #ffffff 15%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Team Points Bar */
+    .team-bar-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .team-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+    }
+
+    .team-track {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: linear-gradient(90deg, #255822, #46c954);
+      display: flex;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .team-fill-avengers {
+      background: linear-gradient(90deg, #8e1b21, #e53935);
+      height: 100%;
+      transition: width 0.5s ease;
+    }
+
+    /* Top 3 Podium */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .podium-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem 1rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      animation: fadeUp 0.55s ease both;
+    }
+
+    .podium-1 {
+      border-color: rgba(229, 184, 75, 0.6);
+      background: linear-gradient(180deg, rgba(229, 184, 75, 0.15) 0%, var(--card-inner) 100%);
+      box-shadow: 0 12px 32px rgba(229, 184, 75, 0.14);
+    }
+
+    .podium-2 {
+      border-color: rgba(196, 206, 220, 0.42);
+    }
+
+    .podium-3 {
+      border-color: rgba(205, 133, 84, 0.42);
+    }
+
+    .podium-rank {
+      font-size: 1.55rem;
+      color: var(--gold);
+    }
+
+    .podium-2 .podium-rank { color: #d1dae6; }
+    .podium-3 .podium-rank { color: #d99768; }
+
+    .podium-name {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .podium-pts {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-top: 0.25rem;
+    }
+
+    .podium-pts span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .faction-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.16rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-doom {
+      background: rgba(70, 201, 84, 0.16);
+      color: var(--doom);
+      border: 1px solid var(--doom-border);
+    }
+
+    .pill-avengers {
+      background: rgba(229, 57, 53, 0.18);
+      color: #ff7b7b;
+      border: 1px solid var(--avengers-border);
+    }
+
+    /* Ranks 4 - 10 List */
+    .rank-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .rank-row {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .rank-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .rank-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .rank-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.15rem;
+    }
+
+    .rank-pts {
+      font-size: 1.18rem;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        padding: 1.35rem 1rem;
+        border-radius: 18px;
+      }
+      .podium-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrap">
+    <div class="shell">
+      <div class="top-bar">
+        <a href="index.html" class="nav-btn">العودة لرسالة الختام</a>
+        <a href="certificate.html" class="nav-btn nav-btn-gold">استلام الشهادة</a>
+      </div>
+
+      <div class="header-block">
+        <img class="header-logo" src="assets/doomsday-logo.png" alt="DOOMSDAY — Mobadiroon & Teryaq" />
+        <h1>أفضل 10 مراكز</h1>
+        <p class="subtitle">لوحة شرف أبطال فعالية DOOMSDAY — فريق مبادرون × فريق ترياق</p>
+      </div>
+
+      <div class="team-bar-card">
+        <div class="team-bar-labels">
+          <span class="en-font" style="color:#ff7b7b;">AVENGERS: <strong id="avTotal">0</strong> PTS</span>
+          <span style="color:var(--muted); font-size:0.8rem;">النتيجة النهائية للمعسكرين</span>
+          <span class="en-font" style="color:var(--doom);">DOOM: <strong id="doomTotal">0</strong> PTS</span>
+        </div>
+        <div class="team-track">
+          <div id="avBar" class="team-fill-avengers" style="width: 50%;"></div>
+        </div>
+      </div>
+
+      <div id="loadingState" class="state-box">جاري تحميل أفضل 10 مراكز...</div>
+      <div id="podiumGrid" class="podium-grid" style="display:none;"></div>
+      <div id="rankList" class="rank-list"></div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function countCleanBooths(raw) {
+        if (!Array.isArray(raw)) return 0;
+        return raw.filter((x) => !x || x.__meta !== true).length;
+      }
+
+      function renderTop10(allPlayers) {
+        const loading = document.getElementById('loadingState');
+        const podiumEl = document.getElementById('podiumGrid');
+        const listEl = document.getElementById('rankList');
+
+        // Compute team totals across all players
+        const avPts = allPlayers
+          .filter((p) => p.faction === 'avengers')
+          .reduce((s, p) => s + (Number(p.points) || 0), 0);
+        const doomPts = allPlayers
+          .filter((p) => p.faction === 'doom')
+          .reduce((s, p) => s + (Number(p.points) || 0), 0);
+        const sum = avPts + doomPts;
+        document.getElementById('avTotal').textContent = String(avPts);
+        document.getElementById('doomTotal').textContent = String(doomPts);
+        document.getElementById('avBar').style.width = `${sum === 0 ? 50 : Math.round((avPts / sum) * 100)}%`;
+
+        const sorted = [...allPlayers]
+          .sort((a, b) => {
+            const d = (Number(b.points) || 0) - (Number(a.points) || 0);
+            if (d !== 0) return d;
+            return (b.boothCount || 0) - (a.boothCount || 0);
+          })
+          .slice(0, 10);
+
+        if (!sorted.length) {
+          loading.textContent = 'لا توجد نقاط مسجلة حالياً.';
+          return;
+        }
+
+        loading.style.display = 'none';
+
+        // Top 3 Podium
+        const top3 = sorted.slice(0, 3);
+        podiumEl.style.display = 'grid';
+        podiumEl.innerHTML = top3
+          .map((p, i) => {
+            const rank = i + 1;
+            const isDoom = p.faction === 'doom';
+            return `
+              <article class="podium-card podium-${rank}">
+                <div class="podium-rank en-font">#${rank}</div>
+                <div class="podium-name">${esc(p.name)}</div>
+                <span class="faction-pill ${isDoom ? 'pill-doom' : 'pill-avengers'} en-font">
+                  ${isDoom ? 'TEAM DOOM' : 'TEAM AVENGERS'}
+                </span>
+                <div class="podium-pts en-font">${Number(p.points) || 0} <span>PTS</span></div>
+                <div style="font-size:0.78rem; color:var(--muted);">${p.boothCount} بوثات</div>
+              </article>
+            `;
+          })
+          .join('');
+
+        // Ranks 4 - 10
+        const rest = sorted.slice(3, 10);
+        listEl.innerHTML = rest
+          .map((p, idx) => {
+            const rank = idx + 4;
+            const isDoom = p.faction === 'doom';
+            return `
+              <div class="rank-row">
+                <div class="rank-left">
+                  <span class="rank-num en-font">#${rank}</span>
+                  <div>
+                    <div class="rank-name">${esc(p.name)}</div>
+                    <div class="rank-meta">
+                      <span class="faction-pill ${isDoom ? 'pill-doom' : 'pill-avengers'} en-font">
+                        ${isDoom ? 'TEAM DOOM' : 'TEAM AVENGERS'}
+                      </span>
+                      <span>${p.boothCount} بوثات</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="rank-pts en-font" style="color:${isDoom ? 'var(--doom)' : '#ff7b7b'};">
+                  ${Number(p.points) || 0} <span style="font-size:0.72rem; color:var(--muted);">PTS</span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      async function loadLeaderboard() {
+        const cfg = window.DOOMSDAY_SUPABASE_CONFIG || {};
+        const url = String(cfg.url || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+        const key = String(cfg.anonKey || '').trim();
+
+        if (url && key && window.supabase && typeof window.supabase.createClient === 'function') {
+          try {
+            const client = window.supabase.createClient(url, key);
+            const { data, error } = await client
+              .from('players')
+              .select('id, name, faction, points, visited_booths')
+              .order('points', { ascending: false });
+
+            if (!error && Array.isArray(data)) {
+              const mapped = data.map((r) => ({
+                id: r.id,
+                name: r.name,
+                faction: r.faction === 'doom' ? 'doom' : 'avengers',
+                points: Number(r.points) || 0,
+                boothCount: countCleanBooths(r.visited_booths)
+              }));
+              renderTop10(mapped);
+              return;
+            }
+          } catch (e) {
+            console.warn('Supabase fallback to local:', e);
+          }
+        }
+
+        // Local fallback
+        try {
+          const raw = JSON.parse(localStorage.getItem('doomsday_players_v1') || '[]');
+          const mapped = (Array.isArray(raw) ? raw : []).map((r) => ({
+            id: r.id,
+            name: r.name,
+            faction: r.faction === 'doom' ? 'doom' : 'avengers',
+            points: Number(r.points) || 0,
+            boothCount: countCleanBooths(r.visitedBooths)
+          }));
+          renderTop10(mapped);
+        } catch (e) {
+          renderTop10([]);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', loadLeaderboard);
+    })();
+  </script>
+</body>
+</html>
