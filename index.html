@@ -6,106 +6,374 @@
   <title>تمت بحمد الله — فعالية DOOMSDAY | مبادرون × ترياق</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/comic.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050608;
+      --card: #0e1118;
+      --text: #f4f6fa;
+      --muted: #9aa2b2;
+      --gold: #e5b84b;
+      --gold-light: #f6dc8f;
+      --doom: #46c954;
+      --avengers: #e53935;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 14% 18%, rgba(70, 201, 84, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 86% 82%, rgba(229, 57, 53, 0.14) 0%, transparent 44%);
+      background-attachment: fixed;
+    }
+
+    #embers {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .closing-card {
+      width: min(780px, 100%);
+      background: linear-gradient(180deg, rgba(16, 20, 29, 0.96) 0%, rgba(10, 12, 18, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 26px;
+      padding: 2.5rem 2.2rem;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+      text-align: center;
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .pill-en {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.9rem;
+    }
+
+    .alliance {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #e6eaf2;
+    }
+
+    .divider {
+      height: 2px;
+      width: 100%;
+      margin-bottom: 1.9rem;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(70, 201, 84, 0.75) 26%,
+        rgba(229, 184, 75, 0.9) 50%,
+        rgba(229, 57, 53, 0.75) 74%,
+        transparent 100%
+      );
+    }
+
+    h1 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(2.15rem, 5.5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #ffffff 15%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 0 auto 1.7rem;
+      max-width: 56ch;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #dce1ec;
+    }
+
+    .leaders-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.3rem 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .leaders-title {
+      margin: 0 0 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .leaders-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .leaders-grid span {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 999px;
+      padding: 0.38rem 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #f4f6fa;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .leaders-grid span:hover {
+      transform: translateY(-2px);
+      border-color: rgba(229, 184, 75, 0.5);
+    }
+
+    .thanks-text {
+      margin: 0 auto 1.6rem;
+      max-width: 58ch;
+      font-size: 0.99rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .dev-credit {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(229, 184, 75, 0.3);
+      margin-bottom: 2rem;
+    }
+
+    .dev-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .dev-name {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dev-alias {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      color: var(--doom);
+      background: rgba(70, 201, 84, 0.12);
+      border: 1px solid rgba(70, 201, 84, 0.38);
+      border-radius: 999px;
+      padding: 0.12rem 0.65rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      background: linear-gradient(135deg, #c79a38 0%, #e5b84b 50%, #b58525 100%);
+      color: #080a0e;
+      border: 1px solid rgba(255, 240, 190, 0.55);
+      border-radius: 12px;
+      padding: 0.92rem 2.2rem;
+      font-size: 1.05rem;
+      font-weight: 900;
+      box-shadow: 0 12px 30px rgba(229, 184, 75, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.18s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(229, 184, 75, 0.44);
+    }
+
+    .cta-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 540px) {
+      .closing-card {
+        padding: 1.75rem 1.2rem;
+        border-radius: 20px;
+      }
+      .top-bar {
+        justify-content: center;
+      }
+      .leaders-grid span {
+        font-size: 0.84rem;
+        padding: 0.34rem 0.78rem;
+      }
+      .cta-btn {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-<body class="closing-body">
-  <!-- Ambient Multiverse Embers -->
-  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+<body>
+  <canvas id="embers" aria-hidden="true"></canvas>
 
-  <main class="closing-screen">
-    <div class="closing-container">
-      <article class="closing-card">
-        <div class="closing-top-meta">
-          <span class="closing-pill comic-en">DOOMSDAY • 2026</span>
-          <span class="closing-alliance">فريق مبادرون × فريق ترياق</span>
+  <main class="page-wrap">
+    <article class="closing-card">
+      <div class="top-bar">
+        <span class="pill-en" dir="ltr">DOOMSDAY • 2026</span>
+        <span class="alliance">فريق مبادرون × فريق ترياق</span>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <h1>تمت بحمد الله</h1>
+
+      <p class="lead">
+        بفضل الله أولاً، ثم بوقفة وتكاتف الجميع، اختُتمت فعالية <strong>DOOMSDAY</strong> بأجمل صورة ممكنة.
+      </p>
+
+      <div class="leaders-box">
+        <p class="leaders-title">كل الشكر والتقدير لقادة مبادرون وترياق</p>
+        <div class="leaders-grid">
+          <span>مصطفى بخاري</span>
+          <span>هند العيوني</span>
+          <span>عبدالله فلمبان</span>
+          <span>أصالة بوقس</span>
+          <span>دانة خوجة</span>
+          <span>ريماس نصرالدين</span>
+          <span>عبدالعزيز مدني</span>
+          <span>محمد قربان</span>
         </div>
+      </div>
 
-        <div class="closing-divider-glow" aria-hidden="true"></div>
+      <p class="thanks-text">
+        وشكر من القلب لجميع المنظمين والمنظمات على مشاركتكم، حماسكم، إبداعكم، وتعبكم اللي صنع الفرق وخلّى الفعالية تطلع بهذا المستوى المشرّف.
+      </p>
 
-        <h1 class="closing-main-title">تمت بحمد الله</h1>
+      <div class="dev-credit">
+        <span class="dev-label">شكر خاص لمبرمج الموقع (كاتب الرسالة)</span>
+        <strong class="dev-name">
+          محمد لبني
+          <span class="dev-alias" dir="ltr">Dr.GHOST</span>
+        </strong>
+      </div>
 
-        <p class="closing-lead">
-          بفضل الله أولاً، ثم بوقفة وتكاتف الجميع، اختُتمت فعالية <strong>DOOMSDAY</strong> بأجمل صورة ممكنة.
-        </p>
-
-        <div class="closing-tribute-block">
-          <p class="closing-sub-label">كل الشكر والتقدير لقادة مبادرون وترياق</p>
-          <div class="leaders-list">
-            <span>مصطفى بخاري</span>
-            <span>هند العيوني</span>
-            <span>عبدالله فلمبان</span>
-            <span>أصالة بوقس</span>
-            <span>دانة خوجة</span>
-            <span>ريماس نصرالدين</span>
-            <span>عبدالعزيز مدني</span>
-            <span>محمد قربان</span>
-          </div>
-        </div>
-
-        <p class="closing-body-text">
-          وشكر من القلب لجميع المنظمين والمنظمات على مشاركتكم، حماسكم، إبداعكم، وتعبكم اللي صنع الفرق وخلّى الفعالية تطلع بهذا المستوى المشرّف.
-        </p>
-
-        <div class="closing-dev-credit">
-          <span class="dev-credit-label">شكر خاص لمبرمج الموقع (كاتب الرسالة)</span>
-          <strong class="dev-credit-name">محمد لبني <span class="dev-alias comic-en">Dr.GHOST</span></strong>
-        </div>
-
-        <div class="closing-actions">
-          <button type="button" id="openCertModalBtn" class="btn-comic btn-cert-primary">
-            <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-            استلام الشهادة
-          </button>
-        </div>
-      </article>
-    </div>
+      <div>
+        <a href="certificate.html" class="cta-btn">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          استلام الشهادة
+        </a>
+      </div>
+    </article>
   </main>
 
-  <!-- Certificate Generator Modal -->
-  <div id="certModal" class="gate-modal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
-    <div class="cert-modal-card comic-panel">
-      <div class="cert-modal-header">
-        <div>
-          <span class="closing-pill comic-en" style="font-size:0.72rem;">OFFICIAL CERTIFICATE</span>
-          <h2 id="certModalTitle" style="margin:0.35rem 0 0; font-size:1.4rem; font-weight:900;">استلام شهادة فعالية DOOMSDAY</h2>
-        </div>
-        <button type="button" id="closeCertModalBtn" class="cert-close-btn" aria-label="إغلاق">
-          <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
+  <script>
+    (function () {
+      const c = document.getElementById('embers');
+      if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = c.getContext('2d');
+      let w = 0, h = 0;
+      const pts = [];
+      const count = window.innerWidth < 768 ? 18 : 34;
 
-      <!-- Step 1: Enter Name -->
-      <form id="certNameForm" class="cert-form">
-        <div class="form-group">
-          <label class="form-label" for="certNameInput">اكتب اسمك كما تحب أن يظهر في الشهادة *</label>
-          <input id="certNameInput" class="comic-input" type="text" required minlength="2" maxlength="55" placeholder="مثال: محمد لبني" autocomplete="name" />
-        </div>
-        <button type="submit" class="btn-comic btn-green" style="width:100%; margin-top:0.85rem; font-size:1rem;">
-          إصدار الشهادة الآن
-        </button>
-      </form>
+      function resize() {
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+      }
+      function spawn(ry) {
+        const g = Math.random() < 0.5;
+        return {
+          x: g ? Math.random() * (w * 0.5) : w * 0.5 + Math.random() * (w * 0.5),
+          y: ry ? Math.random() * h : h + 12,
+          r: Math.random() * 1.6 + 0.6,
+          vy: -(Math.random() * 0.38 + 0.15),
+          vx: (Math.random() - 0.5) * 0.2,
+          a: Math.random() * 0.4 + 0.12,
+          col: g ? '70,201,84' : '229,57,53'
+        };
+      }
+      resize();
+      for (let i = 0; i < count; i++) pts.push(spawn(true));
+      window.addEventListener('resize', resize, { passive: true });
 
-      <!-- Step 2: Live HD Certificate Preview & Download -->
-      <div id="certPreviewArea" class="cert-preview-area" style="display:none;">
-        <div class="cert-canvas-frame">
-          <canvas id="certCanvas" width="1600" height="1130"></canvas>
-        </div>
-
-        <div class="cert-preview-actions">
-          <button type="button" id="downloadCertBtn" class="btn-comic btn-cert-primary">
-            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            حفظ الشهادة (PNG)
-          </button>
-          <button type="button" id="editCertNameBtn" class="btn-comic btn-paper btn-sm">تعديل الاسم</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="comicToast" class="comic-toast" role="status" aria-live="polite"></div>
-
-  <script src="js/closing.js"></script>
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -14) pts[i] = spawn(false);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + p.col + ',' + p.a + ')';
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
 </body>
 </html>

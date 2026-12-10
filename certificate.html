@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استلام الشهادة — فعالية DOOMSDAY | مبادرون × ترياق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050608;
+      --card: #0e1118;
+      --text: #f4f6fa;
+      --muted: #9aa2b2;
+      --gold: #e5b84b;
+      --gold-light: #f6dc8f;
+      --doom: #46c954;
+      --doom-btn: #3b7a36;
+      --border: rgba(255, 255, 255, 0.11);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(70, 201, 84, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(229, 57, 53, 0.13) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    .cert-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.8rem 1rem 2.5rem;
+    }
+
+    .cert-shell {
+      width: min(860px, 100%);
+      background: linear-gradient(180deg, rgba(16, 20, 29, 0.96) 0%, rgba(10, 12, 18, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
+    }
+
+    .cert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+
+    .back-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .pill-en {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      background: rgba(229, 184, 75, 0.08);
+      border: 1px solid rgba(229, 184, 75, 0.3);
+      border-radius: 999px;
+      padding: 0.26rem 0.85rem;
+    }
+
+    .cert-heading {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .cert-heading h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .cert-heading p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .name-form {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .field-label {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #dfe4ee;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #080a0f;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(229, 184, 75, 0.18);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: none;
+      border-radius: 12px;
+      padding: 0.85rem 1.6rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c79a38 0%, #e5b84b 50%, #b58525 100%);
+      color: #080a0e;
+      box-shadow: 0 10px 26px rgba(229, 184, 75, 0.28);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 14px 34px rgba(229, 184, 75, 0.42);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .preview-section {
+      display: none;
+      margin-top: 0.5rem;
+    }
+
+    .preview-section.show {
+      display: block;
+      animation: fadeUp 0.45s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cert-img-frame {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 184, 75, 0.4);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      background: #07090e;
+      margin-bottom: 1.25rem;
+    }
+
+    #certPreviewImg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .preview-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .save-hint {
+      text-align: center;
+      margin: 0.9rem 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.4rem;
+      left: 1.4rem;
+      z-index: 999;
+      background: #171b24;
+      color: #fff;
+      border: 1px solid rgba(70, 201, 84, 0.45);
+      border-radius: 10px;
+      padding: 0.8rem 1.25rem;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 540px) {
+      .cert-shell {
+        padding: 1.35rem 1rem;
+        border-radius: 18px;
+      }
+      .preview-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cert-page">
+    <div class="cert-shell">
+      <div class="cert-top">
+        <a href="index.html" class="back-link">العودة لرسالة الختام</a>
+        <span class="pill-en" dir="ltr">DOOMSDAY • CERTIFICATE</span>
+      </div>
+
+      <div class="cert-heading">
+        <h1>شهادة شكر وتقدير</h1>
+        <p>أدخل اسمك لإصدار شهادتك الرسمية من فعالية DOOMSDAY وحفظها بجودة عالية</p>
+      </div>
+
+      <form id="certForm" class="name-form">
+        <div>
+          <label class="field-label" for="recipientInput">الاسم كما تحب أن يظهر في الشهادة *</label>
+          <input id="recipientInput" class="name-input" type="text" required minlength="2" maxlength="55" placeholder="مثال: محمد لبني" autocomplete="name" />
+        </div>
+        <button type="submit" class="btn btn-gold">إصدار الشهادة</button>
+      </form>
+
+      <div id="previewSection" class="preview-section">
+        <div class="cert-img-frame">
+          <img id="certPreviewImg" alt="شهادة فعالية DOOMSDAY" />
+        </div>
+
+        <div class="preview-actions">
+          <button type="button" id="saveBtn" class="btn btn-gold">حفظ الشهادة (PNG)</button>
+          <button type="button" id="editBtn" class="btn btn-outline">تعديل الاسم</button>
+        </div>
+        <p class="save-hint">على الجوال يمكنك الضغط على "حفظ الشهادة" أو الضغط المطوّل على صورة الشهادة لحفظها في الصور</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Offscreen HD Canvas -->
+  <canvas id="hdCanvas" width="1600" height="1130" style="display:none;"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let currentName = '';
+      let currentDataUrl = '';
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+      }
+
+      async function generateCertificateDataUrl(name) {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const canvas = document.getElementById('hdCanvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;   // 1600
+        const H = canvas.height;  // 1130
+
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Deep Obsidian Background
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#06080d');
+        bgGrad.addColorStop(0.5, '#0c1018');
+        bgGrad.addColorStop(1, '#06080d');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Ambient Emerald & Crimson Corner Glows
+        const gLeft = ctx.createRadialGradient(210, 210, 10, 210, 210, 560);
+        gLeft.addColorStop(0, 'rgba(70, 201, 84, 0.16)');
+        gLeft.addColorStop(1, 'rgba(70, 201, 84, 0)');
+        ctx.fillStyle = gLeft;
+        ctx.fillRect(0, 0, W, H);
+
+        const gRight = ctx.createRadialGradient(W - 210, H - 210, 10, W - 210, H - 210, 560);
+        gRight.addColorStop(0, 'rgba(229, 57, 53, 0.16)');
+        gRight.addColorStop(1, 'rgba(229, 57, 53, 0)');
+        ctx.fillStyle = gRight;
+        ctx.fillRect(0, 0, W, H);
+
+        const gCenter = ctx.createRadialGradient(W / 2, H / 2 - 40, 30, W / 2, H / 2 - 40, 520);
+        gCenter.addColorStop(0, 'rgba(229, 184, 75, 0.08)');
+        gCenter.addColorStop(1, 'rgba(229, 184, 75, 0)');
+        ctx.fillStyle = gCenter;
+        ctx.fillRect(0, 0, W, H);
+
+        // 3. Metallic Gold Gradient
+        const goldGrad = ctx.createLinearGradient(220, 0, W - 220, 0);
+        goldGrad.addColorStop(0, '#b58628');
+        goldGrad.addColorStop(0.28, '#f5d782');
+        goldGrad.addColorStop(0.5, '#fff1c2');
+        goldGrad.addColorStop(0.72, '#e5b84b');
+        goldGrad.addColorStop(1, '#a97b24');
+
+        // Double Frame
+        ctx.strokeStyle = goldGrad;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+
+        ctx.strokeStyle = 'rgba(229, 184, 75, 0.36)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(58, 58, W - 116, H - 116);
+
+        // Corner Accents
+        function corner(x, y, dx, dy) {
+          ctx.save();
+          ctx.strokeStyle = goldGrad;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(x, y + dy * 48);
+          ctx.lineTo(x, y);
+          ctx.lineTo(x + dx * 48, y);
+          ctx.stroke();
+          ctx.fillStyle = '#e5b84b';
+          ctx.fillRect(x + dx * 12 - 3, y + dy * 12 - 3, 6, 6);
+          ctx.restore();
+        }
+        corner(70, 70, 1, 1);
+        corner(W - 70, 70, -1, 1);
+        corner(70, H - 70, 1, -1);
+        corner(W - 70, H - 70, -1, -1);
+
+        // Top Accent Bar
+        const barGrad = ctx.createLinearGradient(340, 0, W - 340, 0);
+        barGrad.addColorStop(0, 'rgba(70, 201, 84, 0)');
+        barGrad.addColorStop(0.22, '#46c954');
+        barGrad.addColorStop(0.5, '#f5d782');
+        barGrad.addColorStop(0.78, '#e53935');
+        barGrad.addColorStop(1, 'rgba(229, 57, 53, 0)');
+        ctx.fillStyle = barGrad;
+        ctx.fillRect(340, 114, W - 680, 3);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Pure English Header (LTR — zero BiDi issues)
+        ctx.direction = 'ltr';
+        ctx.fillStyle = '#c8d0dc';
+        ctx.font = '800 22px "Montserrat", sans-serif';
+        ctx.fillText('DOOMSDAY  •  AVENGERS VS DOCTOR DOOM', W / 2, 160);
+
+        // Pure Arabic Subheader (RTL — zero mixed-script issues)
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#e5b84b';
+        ctx.font = '700 24px "Cairo", sans-serif';
+        ctx.fillText('تنظيم مشترك بين فريق مبادرون وفريق ترياق', W / 2, 206);
+
+        // Certificate Title
+        ctx.fillStyle = goldGrad;
+        ctx.font = '900 72px "Cairo", sans-serif';
+        ctx.fillText('شهادة شكر وتقدير', W / 2, 316);
+
+        ctx.direction = 'ltr';
+        ctx.fillStyle = 'rgba(245, 215, 130, 0.72)';
+        ctx.font = '700 18px "Montserrat", sans-serif';
+        ctx.fillText('C E R T I F I C A T E   O F   A P P R E C I A T I O N', W / 2, 380);
+
+        // Pure Arabic Presentation Line
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#b4bccb';
+        ctx.font = '700 28px "Cairo", sans-serif';
+        ctx.fillText('تتقدم إدارة الفعالية بجزيل الشكر والتقدير إلى', W / 2, 470);
+
+        // Recipient Name (Auto-fit)
+        const cleanName = name.trim();
+        const isAscii = /^[a-zA-Z0-9\s._-]+$/.test(cleanName);
+        ctx.direction = isAscii ? 'ltr' : 'rtl';
+        let fontSize = 74;
+        ctx.font = `900 ${fontSize}px "Cairo", sans-serif`;
+        while (ctx.measureText(cleanName).width > W - 280 && fontSize > 36) {
+          fontSize -= 4;
+          ctx.font = `900 ${fontSize}px "Cairo", sans-serif`;
+        }
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(229, 184, 75, 0.35)';
+        ctx.shadowBlur = 24;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(cleanName, W / 2, 576);
+        ctx.restore();
+
+        // Name Underline
+        const ulW = Math.min(Math.max(ctx.measureText(cleanName).width + 120, 380), W - 320);
+        const ulGrad = ctx.createLinearGradient(W / 2 - ulW / 2, 0, W / 2 + ulW / 2, 0);
+        ulGrad.addColorStop(0, 'rgba(229, 184, 75, 0)');
+        ulGrad.addColorStop(0.5, '#f5d782');
+        ulGrad.addColorStop(1, 'rgba(229, 184, 75, 0)');
+        ctx.fillStyle = ulGrad;
+        ctx.fillRect(W / 2 - ulW / 2, 636, ulW, 3);
+
+        // Pure Arabic Appreciation Body (no mixed English in the middle!)
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#dce2ec';
+        ctx.font = '700 27px "Cairo", sans-serif';
+        ctx.fillText('تقديراً لمشاركتكم الفاعلة وحضوركم المميز الذي أسهم في إنجاح الفعالية', W / 2, 708);
+        ctx.fillStyle = '#9aa3b2';
+        ctx.font = '600 24px "Cairo", sans-serif';
+        ctx.fillText('سائلين الله لكم دوام التوفيق والنجاح والتميّز في جميع مساعيكم', W / 2, 758);
+
+        // Bottom Row
+        const fy = 930;
+
+        // Date Block (Right)
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#8b93a3';
+        ctx.font = '700 20px "Cairo", sans-serif';
+        ctx.fillText('تاريخ الفعالية', W - 320, fy - 30);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 26px "Cairo", sans-serif';
+        ctx.fillText('10 ديسمبر 2026', W - 320, fy + 12);
+        ctx.fillStyle = 'rgba(229, 184, 75, 0.45)';
+        ctx.fillRect(W - 430, fy + 38, 220, 2);
+
+        // Organizers Block (Left)
+        ctx.fillStyle = '#8b93a3';
+        ctx.font = '700 20px "Cairo", sans-serif';
+        ctx.fillText('الجهة المنظمة', 320, fy - 30);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 26px "Cairo", sans-serif';
+        ctx.fillText('فريق مبادرون × فريق ترياق', 320, fy + 12);
+        ctx.fillStyle = 'rgba(229, 184, 75, 0.45)';
+        ctx.fillRect(210, fy + 38, 220, 2);
+
+        // Official Center Seal
+        ctx.save();
+        ctx.translate(W / 2, fy - 2);
+        ctx.beginPath();
+        ctx.arc(0, 0, 68, 0, Math.PI * 2);
+        ctx.fillStyle = '#0c1118';
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = goldGrad;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 56, 0, Math.PI * 2);
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(245, 215, 130, 0.6)';
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.direction = 'ltr';
+        ctx.fillStyle = '#f5d782';
+        ctx.font = '900 18px "Montserrat", sans-serif';
+        ctx.fillText('DOOMSDAY', 0, -12);
+        ctx.fillStyle = '#46c954';
+        ctx.font = '800 14px "Montserrat", sans-serif';
+        ctx.fillText('OFFICIAL', 0, 10);
+        ctx.fillStyle = '#c8d0dc';
+        ctx.font = '700 13px "Montserrat", sans-serif';
+        ctx.fillText('2026', 0, 30);
+        ctx.restore();
+
+        return canvas.toDataURL('image/png', 1.0);
+      }
+
+      const form = document.getElementById('certForm');
+      const input = document.getElementById('recipientInput');
+      const previewSection = document.getElementById('previewSection');
+      const previewImg = document.getElementById('certPreviewImg');
+      const saveBtn = document.getElementById('saveBtn');
+      const editBtn = document.getElementById('editBtn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = (input.value || '').trim().replace(/\s+/g, ' ');
+        if (name.length < 2) {
+          showToast('يرجى كتابة اسمك بشكل صحيح');
+          return;
+        }
+        currentName = name;
+        currentDataUrl = await generateCertificateDataUrl(name);
+        previewImg.src = currentDataUrl;
+        form.style.display = 'none';
+        previewSection.classList.add('show');
+        showToast('تم إصدار شهادتك بنجاح');
+      });
+
+      editBtn.addEventListener('click', () => {
+        previewSection.classList.remove('show');
+        form.style.display = 'flex';
+        input.focus();
+      });
+
+      saveBtn.addEventListener('click', () => {
+        if (!currentDataUrl) return;
+        const safe = currentName.replace(/[^\u0600-\u06FFa-zA-Z0-9\s_-]/g, '').trim().replace(/\s+/g, '-') || 'DOOMSDAY';
+        const a = document.createElement('a');
+        a.download = `DOOMSDAY-Certificate-${safe}.png`;
+        a.href = currentDataUrl;
+        a.click();
+        showToast('تم حفظ الشهادة بنجاح');
+      });
+    })();
+  </script>
+</body>
+</html>
