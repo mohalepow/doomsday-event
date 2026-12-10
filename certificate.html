@@ -285,6 +285,7 @@
       </div>
 
       <div class="cert-heading">
+        <img src="assets/doomsday-logo.png" alt="DOOMSDAY — Mobadiroon & Teryaq" style="max-width:210px; height:auto; margin:0 auto 0.85rem; display:block; filter:drop-shadow(0 6px 18px rgba(0,0,0,0.65));" />
         <h1>شهادة شكر وتقدير</h1>
         <p>أدخل اسمك لإصدار شهادتك الرسمية من فعالية DOOMSDAY وحفظها بجودة عالية</p>
       </div>
@@ -330,10 +331,26 @@
         t._timer = setTimeout(() => t.classList.remove('show'), 3200);
       }
 
+      let cachedLogoImg = null;
+
+      function loadOfficialLogo() {
+        if (cachedLogoImg) return Promise.resolve(cachedLogoImg);
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            cachedLogoImg = img;
+            resolve(img);
+          };
+          img.onerror = () => resolve(null);
+          img.src = 'assets/doomsday-logo.png';
+        });
+      }
+
       async function generateCertificateDataUrl(name) {
         if (document.fonts && document.fonts.ready) {
           await document.fonts.ready;
         }
+        const logoImg = await loadOfficialLogo();
 
         const canvas = document.getElementById('hdCanvas');
         const ctx = canvas.getContext('2d');
@@ -405,52 +422,57 @@
         corner(70, H - 70, 1, -1);
         corner(W - 70, H - 70, -1, -1);
 
-        // Top Accent Bar
-        const barGrad = ctx.createLinearGradient(340, 0, W - 340, 0);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // 4. Official DOOMSDAY Logo (Top Center)
+        if (logoImg && logoImg.naturalWidth > 0) {
+          const targetH = 162;
+          const targetW = (logoImg.naturalWidth / logoImg.naturalHeight) * targetH;
+          ctx.save();
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+          ctx.shadowBlur = 22;
+          ctx.drawImage(logoImg, (W - targetW) / 2, 82, targetW, targetH);
+          ctx.restore();
+        } else {
+          ctx.direction = 'ltr';
+          ctx.fillStyle = '#c8d0dc';
+          ctx.font = '800 26px "Montserrat", sans-serif';
+          ctx.fillText('DOOMSDAY • MOBADIROON & TERYAQ', W / 2, 160);
+        }
+
+        // Accent Line under Logo
+        const barGrad = ctx.createLinearGradient(360, 0, W - 360, 0);
         barGrad.addColorStop(0, 'rgba(70, 201, 84, 0)');
         barGrad.addColorStop(0.22, '#46c954');
         barGrad.addColorStop(0.5, '#f5d782');
         barGrad.addColorStop(0.78, '#e53935');
         barGrad.addColorStop(1, 'rgba(229, 57, 53, 0)');
         ctx.fillStyle = barGrad;
-        ctx.fillRect(340, 114, W - 680, 3);
+        ctx.fillRect(360, 260, W - 720, 3);
 
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        // Pure English Header (LTR — zero BiDi issues)
-        ctx.direction = 'ltr';
-        ctx.fillStyle = '#c8d0dc';
-        ctx.font = '800 22px "Montserrat", sans-serif';
-        ctx.fillText('DOOMSDAY  •  AVENGERS VS DOCTOR DOOM', W / 2, 160);
-
-        // Pure Arabic Subheader (RTL — zero mixed-script issues)
+        // 5. Certificate Title
         ctx.direction = 'rtl';
-        ctx.fillStyle = '#e5b84b';
-        ctx.font = '700 24px "Cairo", sans-serif';
-        ctx.fillText('تنظيم مشترك بين فريق مبادرون وفريق ترياق', W / 2, 206);
-
-        // Certificate Title
         ctx.fillStyle = goldGrad;
-        ctx.font = '900 72px "Cairo", sans-serif';
-        ctx.fillText('شهادة شكر وتقدير', W / 2, 316);
+        ctx.font = '900 68px "Cairo", sans-serif';
+        ctx.fillText('شهادة شكر وتقدير', W / 2, 344);
 
         ctx.direction = 'ltr';
         ctx.fillStyle = 'rgba(245, 215, 130, 0.72)';
-        ctx.font = '700 18px "Montserrat", sans-serif';
-        ctx.fillText('C E R T I F I C A T E   O F   A P P R E C I A T I O N', W / 2, 380);
+        ctx.font = '700 17px "Montserrat", sans-serif';
+        ctx.fillText('C E R T I F I C A T E   O F   A P P R E C I A T I O N', W / 2, 404);
 
         // Pure Arabic Presentation Line
         ctx.direction = 'rtl';
         ctx.fillStyle = '#b4bccb';
-        ctx.font = '700 28px "Cairo", sans-serif';
-        ctx.fillText('تتقدم إدارة الفعالية بجزيل الشكر والتقدير إلى', W / 2, 470);
+        ctx.font = '700 27px "Cairo", sans-serif';
+        ctx.fillText('تتقدم إدارة الفعالية بجزيل الشكر والتقدير إلى', W / 2, 486);
 
         // Recipient Name (Auto-fit)
         const cleanName = name.trim();
         const isAscii = /^[a-zA-Z0-9\s._-]+$/.test(cleanName);
         ctx.direction = isAscii ? 'ltr' : 'rtl';
-        let fontSize = 74;
+        let fontSize = 72;
         ctx.font = `900 ${fontSize}px "Cairo", sans-serif`;
         while (ctx.measureText(cleanName).width > W - 280 && fontSize > 36) {
           fontSize -= 4;
@@ -461,7 +483,7 @@
         ctx.shadowColor = 'rgba(229, 184, 75, 0.35)';
         ctx.shadowBlur = 24;
         ctx.fillStyle = '#ffffff';
-        ctx.fillText(cleanName, W / 2, 576);
+        ctx.fillText(cleanName, W / 2, 588);
         ctx.restore();
 
         // Name Underline
@@ -471,16 +493,16 @@
         ulGrad.addColorStop(0.5, '#f5d782');
         ulGrad.addColorStop(1, 'rgba(229, 184, 75, 0)');
         ctx.fillStyle = ulGrad;
-        ctx.fillRect(W / 2 - ulW / 2, 636, ulW, 3);
+        ctx.fillRect(W / 2 - ulW / 2, 646, ulW, 3);
 
-        // Pure Arabic Appreciation Body (no mixed English in the middle!)
+        // Pure Arabic Appreciation Body
         ctx.direction = 'rtl';
         ctx.fillStyle = '#dce2ec';
-        ctx.font = '700 27px "Cairo", sans-serif';
-        ctx.fillText('تقديراً لمشاركتكم الفاعلة وحضوركم المميز الذي أسهم في إنجاح الفعالية', W / 2, 708);
+        ctx.font = '700 26px "Cairo", sans-serif';
+        ctx.fillText('تقديراً لمشاركتكم الفاعلة وحضوركم المميز الذي أسهم في إنجاح الفعالية', W / 2, 714);
         ctx.fillStyle = '#9aa3b2';
-        ctx.font = '600 24px "Cairo", sans-serif';
-        ctx.fillText('سائلين الله لكم دوام التوفيق والنجاح والتميّز في جميع مساعيكم', W / 2, 758);
+        ctx.font = '600 23px "Cairo", sans-serif';
+        ctx.fillText('سائلين الله لكم دوام التوفيق والنجاح والتميّز في جميع مساعيكم', W / 2, 762);
 
         // Bottom Row
         const fy = 930;
